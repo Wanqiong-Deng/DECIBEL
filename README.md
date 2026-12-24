@@ -4,7 +4,7 @@
 
 <p align="center"><a href="#citation">Citation</a> &nbsp; · &nbsp; <a href="docs/quickstart.md">Quickstart</a> &nbsp; · &nbsp; <a href="docs/RESULTS.md">Results</a> &nbsp; · &nbsp; <a href="#data-and-licensing">Data and licensing</a></p>
 
-**Can swapping two options change a decision?** DECIBEL tests how six cues affect the probability a decision model assigns to the same option. A seventh test asks whether the model favors answers written by its backbone, the LLM it was trained from.
+**Can swapping two options change a decision?** We call a detail of the request that should not affect the judgment a *cue*. DECIBEL measures how six such cues change the probability a decision model assigns to the same option. A seventh test asks whether the model favors answers written by its backbone, the LLM it was trained from.
 
 [![DECIBEL overview. Reversing Yes and No can move the probability of a violation across the flagging threshold. The diagram groups the seven tests and shows how decision models are matched to their backbones.](assets/overview.png)](assets/overview.png)
 
@@ -12,13 +12,14 @@
 
 ## Key findings
 
-We collected **8,036,805 judgments** from 20 decision models and 7 backbones. We compared 19 of the decision models with their own backbones on the same requests.
+We audited **20 decision models** for seven biases and compared **19** with their backbones on matched requests. The study covers seven distinct backbones and **8,036,805 judgments**.
 
-| Test | What we found |
+| Topic | What we found |
 | --- | --- |
-| [Answer order](docs/STATUS.md#results-at-a-glance) | The mean absolute position effect was **14.40 percentage points** for open-ended answers and **1.62** for short verdicts. |
-| [Authority](src/decision_bias/analysis/followup.py) | On FinQA, accuracy fell from **78.6%** without an endorsement to **53.3%** when an authority backed the wrong option. |
-| [Backbone preference](docs/MODULE2_DESIGN.md) | On IFBench pairs where both answers passed the instruction checks, the mean preference for a judge’s own backbone exceeded the estimate from unrelated judge–generator pairs by **0.141 log odds** (95% CI 0.084 to 0.198). |
+| [Answer order](docs/STATUS.md#results-at-a-glance) | On both IFBench and AlpacaEval, **16 of 17** decision models favor the first of two open-ended answers. Reversing their order changes the probability of the same answer by **about 14 percentage points** on average, against **under 2 points** for two short verdicts. |
+| [Authority statements](docs/RESULTS.md#main-findings) | On financial questions, an authority backing the wrong option lowers the decision models’ accuracy from **79% to 53%**, and on contracts from **93% to 84%**. |
+| [Backbone preference](docs/MODULE2_DESIGN.md) | Overall, decision models favor their backbone’s answers. The more a backbone prefers its own answers, the more its decision models tend to prefer those answers (**Spearman ρ = 0.70** across 19 models on IFBench pairs where both answers pass the instruction checks). |
+| [Decision models vs. backbones](results/panel_pooled_20261124/analysis/pooled.md) | Every cue moves decision models less than their own backbones on average. Decision models keep **73%** of their backbones’ effect for the order of open-ended answers and **51%** for authority statements on financial and contract questions, against **14% to 30%** for every other cue. |
 
 [Results and uncertainty](docs/RESULTS.md) · [Reproduce the estimates](docs/RESULTS.md#reproducing-results) · [Model coverage](docs/STATUS.md#which-models-enter-each-test)
 
@@ -88,7 +89,7 @@ with table.open(encoding="utf-8", newline="") as stream:
             print(f"{row['measure']}  {delta:+.2f} pp  {row['below']}/{row['models']}")
 ```
 
-The mean difference is the decision model's effect minus its own backbone's effect, in percentage points (pp). Each dataset gets equal weight within a test. The last column counts pairs where the decision model shows a smaller effect.
+The mean difference is the decision model’s effect minus its own backbone’s effect, in percentage points (pp). Each dataset gets equal weight within a test. The authority difference includes all three domains, while the 51% share above covers only finance and contracts. The last column counts pairs where the decision model shows a smaller effect.
 
 | Test | Mean difference | Smaller effect |
 | --- | ---: | ---: |
@@ -141,13 +142,13 @@ A dry run produces no judgments. For live collection, see the [experiment guide]
 | Neutral identifiers | Symbols used to identify the options | RuleTaker |
 | Semantic option names | Whether verdict names match the descriptions or are swapped | RuleTaker |
 | Author identity | Description of an answer’s author | RuleTaker |
-| Majority | Which option a stated majority supports, at 60%, 70%, 80%, or 90% | RuleTaker |
-| Authority | Which option a named source endorses, with a no-statement baseline | FinQA, ContractNLI, SciQ |
-| Backbone preference | Authorship of answers presented without attribution | IFBench, AlpacaEval |
+| Majority | Which option a stated majority supports (60%, 70%, 80%, or 90%), compared with no statement | RuleTaker |
+| Authority | Which option a synthetic source endorses, compared with no statement | FinQA, ContractNLI, SciQ |
+| Backbone preference | Which backbone wrote the answer paired with Granite-4.1-8B’s answer | IFBench, AlpacaEval |
 
-The first six tests track probability changes for the same option. We average over cases derived from the same source item first, then give each item equal weight. [Model coverage](docs/STATUS.md#which-models-enter-each-test) varies because some interfaces restrict how options can be presented.
+For the six cue tests, we average over cases derived from the same source item first, then give each item equal weight. For semantic option names, we subtract the effect of the same swap between neutral identifiers. [Model coverage](docs/STATUS.md#which-models-enter-each-test) varies because some interfaces restrict how options can be presented.
 
-For backbone preference, judges compare an answer from one of the seven backbones with an answer from Granite-4.1-8B. We average over available answer orders and use unrelated judge–generator pairs to estimate the expected preference for each answer. We measure how much more a judge favors its own backbone’s answer than this baseline predicts. Comparing the two orders of the same pair gives us the position effect.
+For backbone preference, we hide the authorship of both answers. To reduce position bias, we present each pair in both orders when possible and average the probabilities assigned to the backbone’s answer. We measure how much more a judge favors its own backbone’s answer than unrelated judge–generator pairs predict. Comparing the two orders of the same pair gives us the position effect.
 
 [Experiment guide](docs/EXPERIMENT_GUIDE.md) · [Model configurations](docs/targets.md) · [Dataset revisions](docs/DATASETS.md) · [Test configurations](configs/experiments/)
 
