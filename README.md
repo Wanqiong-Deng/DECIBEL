@@ -115,13 +115,25 @@ jev-bias --help
 
 DECIBEL is the study and benchmark name. The Python package is `decision_bias`, and the command-line interface is `jev-bias`.
 
-After installation, [check a configuration offline](docs/quickstart.md#check-a-configuration-offline). To run a position test, [start a study model](docs/targets.md#serve-a-study-model) or [connect your own judge](docs/targets.md#connect-your-own-http-judge), then [measure the position effect on one pair](docs/quickstart.md#measure-the-position-effect-on-one-pair).
+### Measure the position effect on one pair
+
+[Start InnerJev-4B](docs/targets.md#serve-a-study-model) in a separate terminal or [connect your own HTTP judge](docs/targets.md#connect-your-own-http-judge). Keep the server running. In the evaluator environment, run the following command from the repository root. If you use your own judge, replace `innerjev_4b` with its target ID.
+
+```bash
+python examples/measure_position.py innerjev_4b
+```
+
+The [script](examples/measure_position.py) sends **two live requests** to the judge, one for each order of the [same two options](examples/jev/position_and_labels/order/). It prints the probability of `K7` (approve) in each order and the difference in percentage points. A positive difference means the judge assigned `K7` a higher probability when it appeared first.
+
+For a full experiment, see the [run instructions](docs/EXPERIMENT_GUIDE.md#35-full-runs) and [model configurations](configs/targets/). Local inference may require a GPU. Hosted models may incur API charges. Keep credentials in a local `.env` file using [.env.example](.env.example) as a template.
 
 <a name="plan-a-ruletaker-audit"></a>
 <details>
-<summary>Plan a RuleTaker audit with prepared cases</summary>
+<summary>Optional checks · validate a configuration or plan a RuleTaker audit</summary>
 
-This step requires the prepared RuleTaker cases and source audit listed in the [experiment configuration](configs/experiments/position_and_labels_rules_v1.yaml) under `dataset_path` and `source_audit_path`. These files are outside this checkout. Once you have the prepared inputs, validate the cases and build a two-case request plan locally.
+You can [check a configuration offline](docs/quickstart.md#check-a-configuration-offline) before starting a server.
+
+To preview a RuleTaker run without sending requests, use the prepared cases and source audit listed in the [experiment configuration](configs/experiments/position_and_labels_rules_v1.yaml) under `dataset_path` and `source_audit_path`. These files are outside this checkout. Once you have the prepared inputs, validate the cases and build a two-case request plan locally.
 
 ```bash
 C=configs/experiments/position_and_labels_rules_v1.yaml
@@ -129,8 +141,6 @@ jev-bias cases validate --experiment-config "$C"
 jev-bias run --dry-run --experiment native_choice --experiment-config "$C" \
   --max-cases 2 --run-id position_plan --run-dir artifacts/plans/position_plan
 ```
-
-A dry run produces no judgments. For live collection, see the [full run instructions](docs/EXPERIMENT_GUIDE.md#35-full-runs) and [model configurations](configs/targets/). Local inference may require a GPU. Hosted models may incur API charges. Keep credentials in a local `.env` file using [.env.example](.env.example) as a template.
 
 </details>
 

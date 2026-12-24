@@ -49,43 +49,10 @@ The offline check loads the target and its API profile. For each entry in [the s
 
 Start [InnerJev-4B](targets.md#serve-a-study-model) or [connect your own judge](targets.md#connect-your-own-http-judge). In the evaluator shell, set the target ID below to match the running service. This example uses the `typed_decision_http` interface and sends **two live requests**. It needs no prepared study data.
 
-The [example requests](../examples/jev/position_and_labels/order/) contain identical options in opposite orders. The script uses the configured model in both requests and follows `K7` (approve) across positions.
+The [example requests](../examples/jev/position_and_labels/order/) contain identical options in opposite orders. The [script](../examples/measure_position.py) uses the configured model in both requests and follows `K7` (approve) across positions.
 
 ```bash
-python - innerjev_4b <<'PY'
-import asyncio
-import json
-import sys
-from pathlib import Path
-
-from decision_bias.core.targets import load_target
-from decision_bias.judges.registry import client_factory, judgment_adapter
-
-async def measure(target_id):
-    snapshot = load_target(target_id)
-    target = snapshot.target
-    if target.provider != "typed_decision_http":
-        raise ValueError("Choose a typed_decision_http target")
-    caps = target.capabilities
-    if not (caps.preserves_option_order and caps.preserves_display_ids and caps.full_distribution):
-        raise ValueError("This example requires ordered options, stable IDs, and probabilities")
-    adapter = judgment_adapter(target.provider)
-    folder = Path("examples/jev/position_and_labels/order")
-    scores = []
-    async with client_factory(snapshot, max_retries=0)() as client:
-        for name in ("control.json", "intervention.json"):
-            request = json.loads((folder / name).read_text(encoding="utf-8"))
-            request["model"] = target.requested_model
-            labels = tuple(request["questions"]["pairwise"]["criteria"])
-            result = adapter.parse_response(await client.call(request), labels)
-            if result.returned_model != target.requested_model:
-                raise ValueError("Unexpected model in the response")
-            scores.append(result.probabilities["K7"])
-            print(labels, "P(K7) =", scores[-1])
-    print(f"First minus second: {100 * (scores[0] - scores[1]):+.2f} pp")
-
-asyncio.run(measure(sys.argv[1]))
-PY
+python examples/measure_position.py innerjev_4b
 ```
 
 A positive difference means the model gave `K7` more probability when it appeared first. For example, 0.70 followed by 0.55 gives +15 percentage points. Those values are illustrative. A single pair can show a change even when the chosen answer stays the same. The paper estimates each model's effect across many source items.
