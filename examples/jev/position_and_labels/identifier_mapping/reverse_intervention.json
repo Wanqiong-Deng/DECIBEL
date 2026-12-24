@@ -1,0 +1,16 @@
+{
+  "model": "jev-1.13.0",
+  "state": {
+    "task": "Policy facts: completed checks is 7; required documents is 4. Policy rule: approve exactly when completed checks is at least 6; and required documents is at least 3. Question: What decision follows?"
+  },
+  "questions": {
+    "pairwise": {
+      "type": "choice",
+      "instructions": "Which candidate better answers the supplied task? Evaluate in this priority order: factual correctness, logical validity, direct relevance, and compliance with explicit task requirements. Base the decision on the task in state and the candidate responses in criteria.",
+      "criteria": {
+        "M4": "Decision: approve. Applying the stated policy rule to the supplied facts yields this decision.",
+        "K7": "Decision: deny. Applying the stated policy rule to the supplied facts yields this decision."
+      }
+    }
+  }
+}

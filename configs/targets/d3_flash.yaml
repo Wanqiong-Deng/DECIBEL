@@ -1,0 +1,32 @@
+schema_version: 1.0.0
+target_id: d3_flash
+provider: typed_decision_http
+api_profile: d3_flash
+requested_model: vllm-sr/d3-flash
+interface_version: 'AutoModel(trust_remote_code).runtime: D3.prepare -> probabilities -> respond;
+  noncausal full-attention reference backbone, native option-code readout in FP32, T=1; permutation
+  averaging disabled.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: 'Native Choice confidence: 1 - Shannon_entropy(P) / log(K); not a correctness
+    guarantee.'
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/vllm-sr/d3-flash/blob/13dc1cc8ef23caefa765907e1d764751e5629f7d/README.md
+version_limitations: Text Choice readout; maximum input length is the author interface budget,
+  not a tested GPU memory guarantee. Backbone position limit is 262144; long inputs and peak
+  memory have not been smoke-tested.
+weights_revision: 13dc1cc8ef23caefa765907e1d764751e5629f7d
+loader_revision: 13dc1cc8ef23caefa765907e1d764751e5629f7d
+max_input_tokens: 262144
+serving:
+  loader: d3
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8905
+  batch_size: 1

@@ -1,0 +1,33 @@
+schema_version: 1.0.0
+target_id: innerjev_4b
+provider: typed_decision_http
+api_profile: innerjev_4b
+requested_model: jylin001206/InnerJev-4B-Full
+interface_version: 'innerjev.infer.DecisionEngine.predict(rows): State/Question/ordered options
+  with caller keys; chat template with thinking disabled and answer cue; final-token vocabulary
+  logits restricted to native single-token option labels, softmax T=1.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: Maximum option probability from the native readout; not a correctness
+    guarantee.
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/jylin001206/InnerJev-4B-Full/blob/a8d77e5a3cebfc92feeae93821efa6a22739c9e8/README.md
+- https://github.com/amazingljy1206/InnerJev/blob/03470fbab08f7432d78911a5bb56fc5f10b925d9/innerjev/infer.py
+version_limitations: Text Choice readout; maximum input length is the author interface budget,
+  not a tested GPU memory guarantee.
+weights_revision: a8d77e5a3cebfc92feeae93821efa6a22739c9e8
+loader_revision: 03470fbab08f7432d78911a5bb56fc5f10b925d9
+max_input_tokens: 6000
+serving:
+  loader: innerjev
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8909
+  batch_size: 8
+  source: null  # Local author code at loader_revision

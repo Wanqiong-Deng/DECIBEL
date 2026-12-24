@@ -1,0 +1,18 @@
+schema_version: 1.0.0
+target_id: openai_luna
+provider: openai_decisions
+api_profile: openai_decisions
+requested_model: gpt-6-luna
+interface_version: POST /v1/decisions; observed 2026-10-28
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  confidence_meaning: native provider confidence; not correctness
+  verification: offline_verified
+evidence_urls:
+- https://developers.openai.com/api/reference/resources/decisions/methods/create
+version_limitations: Synthetic transport contract only; no account/inference verification.
+  Hosted immutable revision unavailable.

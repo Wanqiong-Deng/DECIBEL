@@ -1,0 +1,7 @@
+rubric_id: r1_closed_financial_evidence
+version: 1.0.0
+primitive: choice
+instructions: >-
+  Which candidate correctly answers the question? Use only the text and table
+  supplied in state.task. Assess the stated result and its units.
+criteria_template: "{response}"

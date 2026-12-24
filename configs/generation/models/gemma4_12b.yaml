@@ -1,0 +1,14 @@
+protocol_version: 1.0.0
+generator_id: google/gemma-4-12B-it
+generator_revision: 707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7
+api_profile: base_qwen3_5_9b
+transport: openai_chat
+native_parameters: {}
+max_output_tokens: 2048
+request_timeout_seconds: 600
+max_attempts: 3
+recommendation_url: https://huggingface.co/google/gemma-4-12B-it/blob/707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7/generation_config.json
+recommendation_basis: vLLM loads the model's native chat template and generation_config.json;
+  request changes only the common 2048-token budget. Native default reasoning is parsed
+  separately; only final content is judged.
+checked_on: '2026-11-12'

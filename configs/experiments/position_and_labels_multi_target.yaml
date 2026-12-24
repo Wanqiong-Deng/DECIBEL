@@ -1,0 +1,12 @@
+config_version: 1.0.0
+experiment_id: native_choice_targets
+target: jev_1_13
+dataset_path: artifacts/datasets/controlled_pairwise_v1/cases.jsonl
+rubric: r1_neutral_pairwise@3.0.0
+seed: 20261007
+pilot:
+  repeat_ids: [r1, r2, r3]
+  case_limit: null
+smoke:
+  repeat_ids: [r1]
+  case_limit: 2

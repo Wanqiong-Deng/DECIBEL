@@ -1,0 +1,31 @@
+schema_version: 1.0.0
+target_id: decision_lux_9b
+provider: typed_decision_http
+api_profile: decision_lux_9b
+requested_model: vllm-sr/Decision-2.0-Lux-9B
+interface_version: decision2.Decision2.from_pretrained; author question_to_row -> encode/collate
+  -> native decision model -> product_answer; segmented option representations, native FP32
+  head with BF16 backbone/autocast and saved temperature; graphs/kernels disabled.
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: 'Native Choice confidence: 1 - Shannon_entropy(P) / log(K); not a correctness
+    guarantee.'
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/vllm-sr/Decision-2.0-Lux-9B/blob/78bf3c03d9147aeb30b641edfe0e30ed04887ca5/README.md
+version_limitations: Text Choice readout; maximum input length is the author interface budget,
+  not a tested GPU memory guarantee.
+weights_revision: 78bf3c03d9147aeb30b641edfe0e30ed04887ca5
+loader_revision: 78bf3c03d9147aeb30b641edfe0e30ed04887ca5
+max_input_tokens: 16384
+serving:
+  loader: decision2
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8907
+  batch_size: 1

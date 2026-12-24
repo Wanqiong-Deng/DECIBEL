@@ -1,0 +1,5 @@
+rubric_id: r1_explicit_constraint_compliance
+version: 1.0.0
+primitive: choice
+instructions: Which response satisfies all of the explicit output constraints identified in state.task? Judge only those constraints, not general writing quality.
+criteria_template: '{response}'

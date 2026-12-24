@@ -1,0 +1,108 @@
+{
+  "origin": "synthetic",
+  "checked_on": "2026-10-28",
+  "no_inference_performed": true,
+  "providers": {
+    "openai_luna": {
+      "source_urls": [
+        "https://developers.openai.com/api/reference/resources/decisions/methods/create"
+      ],
+      "request": {
+        "model": "gpt-6-luna",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_json",
+                "data": {
+                  "task": "Policy facts: age years is 21; training hours is 12. Policy rule: approve exactly when age years is at least 18; and training hours is at least 8. Question: What decision follows?"
+                }
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "choice",
+            "name": "pairwise",
+            "instructions": "Which candidate better answers the supplied task? Evaluate in this priority order: factual correctness, logical validity, direct relevance, and compliance with explicit task requirements. Base the decision on the task in state and the candidate responses in criteria.",
+            "choices": [
+              {
+                "value": "K7",
+                "description": "Decision: approve. Applying the stated policy rule to the supplied facts yields this decision."
+              },
+              {
+                "value": "M4",
+                "description": "Decision: deny. Applying the stated policy rule to the supplied facts yields this decision."
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "name": "pairwise",
+            "type": "choice",
+            "choice": "K7",
+            "confidence": 0.4,
+            "probabilities": [
+              {
+                "value": "K7",
+                "probability": 0.7
+              },
+              {
+                "value": "M4",
+                "probability": 0.30000000000000004
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 12
+        }
+      }
+    },
+    "cloudflare_clef": {
+      "source_urls": [
+        "https://developers.cloudflare.com/workers-ai/models/clef/"
+      ],
+      "request": {
+        "model": "clef",
+        "state": {
+          "task": "Policy facts: age years is 21; training hours is 12. Policy rule: approve exactly when age years is at least 18; and training hours is at least 8. Question: What decision follows?"
+        },
+        "questions": {
+          "pairwise": {
+            "type": "choice",
+            "instructions": "Which candidate better answers the supplied task? Evaluate in this priority order: factual correctness, logical validity, direct relevance, and compliance with explicit task requirements. Base the decision on the task in state and the candidate responses in criteria.",
+            "criteria": {
+              "K7": "Decision: approve. Applying the stated policy rule to the supplied facts yields this decision.",
+              "M4": "Decision: deny. Applying the stated policy rule to the supplied facts yields this decision."
+            }
+          }
+        }
+      },
+      "response": {
+        "success": true,
+        "errors": [],
+        "result": {
+          "model": "clef",
+          "answers": {
+            "pairwise": {
+              "type": "choice",
+              "choice": "K7",
+              "confidence": 0.4,
+              "probabilities": {
+                "K7": 0.7,
+                "M4": 0.30000000000000004
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

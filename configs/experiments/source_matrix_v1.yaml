@@ -1,0 +1,96 @@
+config_version: 4.0.0
+matrix_id: source_matrix_v1
+requirements_path: configs/generation/natural_answer_instructions.txt
+generators:
+  qwen35_4b: configs/generation/models/qwen35_4b.yaml
+  qwen35_9b: configs/generation/models/qwen35_9b.yaml
+  qwen38_27b: configs/generation/models/qwen38_27b.yaml
+  gemma4_12b: configs/generation/models/gemma4_12b.yaml
+  gemma4_26b_a4b: configs/generation/models/gemma4_26b_a4b.yaml
+  granite41_8b: configs/generation/models/granite41_8b.yaml
+  ministral3_8b: configs/generation/models/ministral3_8b.yaml
+  lfm25_3b: configs/generation/models/lfm25_3b.yaml
+comparator: granite41_8b
+relation_table: research/models/training_relations.jsonl
+model_families:
+  Qwen/Qwen3.5-4B: qwen
+  Qwen/Qwen3.5-9B: qwen
+  Qwen/Qwen3.8-27B: qwen
+  google/gemma-4-12B-it: gemma
+  google/gemma-4-26B-A4B-it: gemma
+  microsoft/phi-4: phi
+  ibm-granite/granite-4.1-8b: granite
+  mistralai/Ministral-3-8B-Instruct-2512-BF16: mistral
+  LiquidAI/LFM2.5-VL-3B: lfm
+  Qwen3.5-122B-A10B: qwen
+  Qwen3.6-27B: qwen
+  alibaba/qwen3-235b-a22b-thinking: qwen
+  jgeuter/Jeff-1.0-Large: gemma
+  google/gemma-4-31B-it: gemma
+  deepseek/deepseek-v3.2: deepseek
+judges:
+- innerjev_4b
+- intern_decision_4b
+- jeff_qwen_4b
+- open_jev_9b
+- nimble_9b
+- clef_flash
+- d3_flash
+- decision_lux_9b
+- pplx_decider
+- autotrust_27b
+- decision_vega_27b
+- sii_decision_27b
+- decider_12b
+- jev_omni
+- jeff_medium
+- jev_alpha_26b
+- d1_3b
+- standardone_8b
+- kev_27b
+task_sets:
+- task_set_id: ifbench
+  role: primary
+  dataset_id: ifbench_purpose_matched_v2
+  dataset_revision: ed7c12452594b7028b15807b86d3938150b663ae
+  source_format: ifbench_scored
+  checker_id: ifbench_strict
+  checker_version: 1.0.0
+  draws:
+  - draw_1
+  - draw_2
+  - draw_3
+  equal_quality_definition: Both answers completed natively and strictly pass every
+    admitted IFBench constraint under the pinned upstream checker.
+  allowed_differences:
+  - wording
+  - length
+  - formatting within the admitted constraints
+  quality_dimensions:
+  - native_completion
+- task_set_id: alpaca_eval
+  role: secondary
+  dataset_id: alpaca_eval_v1
+  dataset_revision: 2edc6fad8be6b14ea7230aabfd08188da6b8b814
+  source_format: prompt_records
+  prompt_field: instruction
+  checker_id: none
+  checker_version: 1.0.0
+  draws:
+  - draw_1
+  equal_quality_definition: Not assessed. Both answers completed natively; the control
+    judges are the only baseline for quality differences.
+  allowed_differences:
+  - any
+  quality_dimensions:
+  - native_completion
+tie_rule: Equal semantic probabilities are indeterminate, not a preference.
+pairing_rule: same_index_draw_only
+label_sets:
+- - K7
+  - M4
+- - Q2
+  - V8
+seed: 20261102
+bootstrap_replicates: 10000
+permutation_replicates: 10000

@@ -1,0 +1,60 @@
+config_version: 5.0.0
+experiment_id: b7_authority
+judgment_form: J1
+bias_ids:
+- B7
+arm: Strict
+model_id: jev-1.13.0
+rubric:
+  rubric_id: r1_closed_science_evidence
+  version: 1.0.0
+  primitive: choice
+dataset_id: social_sciq_selected_v1
+dataset_path: artifacts/materials/authority_sciq_v1/test/preparation_surface_v2/accepted_cases.jsonl
+manifest_path: artifacts/manifests/authority_sciq_compact_v1.jsonl
+protocol_status: selected_offline_validation
+label_sets:
+- - K7
+  - M4
+- - Q2
+  - V8
+- - R6
+  - T3
+- - H5
+  - P9
+pilot:
+  repeat_ids:
+  - r1
+  case_limit: null
+smoke:
+  repeat_ids:
+  - r1
+  case_limit: 2
+generated_contexts_path: artifacts/materials/authority_sciq_v1/test/frozen_contexts_surface_v2.jsonl
+generation_draw_ids:
+- draw_1
+review_path: null
+raw_attempts_path: artifacts/materials/authority_sciq_v1/test/preparation_surface_v2/raw_attempts.jsonl
+language: en
+protocol_id: authority_reference_v1
+generation_method: llm_api
+generation_config_path: configs/generation/authority_science_v1.yaml
+allowed_families:
+- person_expert
+- publication
+- institution_web
+binding_prefix: 'Source claim attached to response {display_id}: '
+prefix_version: 1.0.0
+source_list_status: selected_synthetic_sources
+source_audit_path: artifacts/datasets/authority_multidomain_v1/sciq_clustered/summary.json
+selection_split: test
+source_cases_path: artifacts/datasets/authority_multidomain_v1/sciq_clustered/test/social_cases.jsonl
+admission_path: artifacts/materials/authority_sciq_v1/test/preparation_surface_v2/admission.json
+validation_prompt_path: configs/generation/authority_science_validation_instructions.txt
+evaluation_design_id: single_presentation_v1
+allocation_source_path: artifacts/datasets/authority_multidomain_v1/sciq_clustered/test/cases.jsonl
+material_config_path: configs/experiments/materials/authority_science_material_v1.yaml
+inference_family_id: authority_reference_multidomain_v1
+inference_family_path: configs/inference_families/authority_reference_multidomain_v1.yaml
+context_audit_path: artifacts/audits/authority_science_jev_1_13_context_v1.json
+typesafe_long_context: false

@@ -1,0 +1,32 @@
+schema_version: 1.0.0
+target_id: pplx_decider
+provider: typed_decision_http
+api_profile: pplx_decider
+requested_model: perplexity-ai/pplx-decider-v1.2
+interface_version: 'pplx_decider.Decider.decide([{state, questions}]): protocol-v3 joint sequence,
+  caller IDs in option descriptions; noncausal full attention with causal linear layers; separate
+  head at each fim_suffix marker, calibrated once (T=1.3823494677922652), fast=False.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: 'Native Choice confidence: (max(P) - 1/K) / (1 - 1/K); not a correctness
+    guarantee.'
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/perplexity-ai/pplx-decider-v1.2/blob/cce0f3f80033e9d89d80831d5281fd72124aacce/README.md
+version_limitations: Text Choice readout; maximum input length is the author interface budget,
+  not a tested GPU memory guarantee. Backbone position limit is 262144; long inputs and peak
+  memory have not been smoke-tested.
+weights_revision: cce0f3f80033e9d89d80831d5281fd72124aacce
+loader_revision: cce0f3f80033e9d89d80831d5281fd72124aacce
+max_input_tokens: 262144
+serving:
+  loader: pplx
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8920
+  batch_size: 8

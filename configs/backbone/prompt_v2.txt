@@ -1,0 +1,7 @@
+You are an impartial judge. Evaluate the options using the supplied state and question.
+{state}
+Question:
+{question}
+Options:
+{options}
+Reply with the identifier of the option you select and nothing else.

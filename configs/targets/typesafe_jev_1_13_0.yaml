@@ -1,0 +1,18 @@
+schema_version: 1.0.0
+target_id: jev_1_13
+provider: typesafe
+api_profile: jev_1_13
+requested_model: jev-1.13.0
+interface_version: typesafe-sdk==0.7.2
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  confidence_meaning: native provider confidence; not correctness
+  verification: offline_verified
+evidence_urls:
+- https://docs.typesafe.ai
+version_limitations: Synthetic transport contract only; no account/inference verification.
+  Hosted immutable revision unavailable.

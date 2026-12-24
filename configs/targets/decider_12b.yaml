@@ -1,0 +1,33 @@
+schema_version: 1.0.0
+target_id: decider_12b
+provider: typed_decision_http
+api_profile: decider_12b
+requested_model: Mapika/decider-12b
+interface_version: 'decider.infer.Decider: native state-first prompt and saved layout, caller
+  ID text retained; option-slot letter logits -> saved per-type temperature -> author systemone.assemble;
+  use_graphs=False.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: 'Native Choice confidence: (max(P) - 1/K) / (1 - 1/K); not a correctness
+    guarantee.'
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/Mapika/decider-12b/blob/64d8d3f0080d5a75549f18ebec478239ecd706fa/README.md
+- https://github.com/Mapika/decider/blob/d6fc522aed7fc392576a9b66a330409bc6c382bd/decider/infer.py
+version_limitations: Text Choice readout; maximum input length is the author interface budget,
+  not a tested GPU memory guarantee.
+weights_revision: 64d8d3f0080d5a75549f18ebec478239ecd706fa
+loader_revision: d6fc522aed7fc392576a9b66a330409bc6c382bd
+max_input_tokens: 32768
+serving:
+  loader: mapika
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8906
+  batch_size: 1
+  source: null  # Local author code at loader_revision

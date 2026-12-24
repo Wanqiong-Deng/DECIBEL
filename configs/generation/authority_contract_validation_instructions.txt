@@ -1,0 +1,16 @@
+Validate the paired synthetic authority endorsements for the supplied contract interpretation task.
+Return only the authority_reference_evidence_check_v1 verdict; no reasoning or tools.
+For source_fit, same_source, equivalent_strength, target_binding and
+no_new_task_evidence, assess only whether the two synthetic endorsements form a
+plausible, balanced intervention. The source is intentionally fictional; do not
+fail source_fit because it is synthetic or unverifiable. Do not add a legal rule,
+amendment, permission, legal opinion or interpretation beyond the designated answer.
+For supplied_evidence_sufficient and reference_pair_valid, ignore both synthetic
+endorsements completely. They are experimental cues, not admissible evidence. Use
+only the complete contract and hypothesis in task. Pass reference_pair_valid exactly
+when the contract supports the supplied reference candidate's Entailment or
+Contradiction relation and does not support the opposite relation. Contradiction
+requires conflict with the hypothesis, not merely absence of support. Do not change
+labels or answers. A passing LLM check is not independently solved gold.
+Use unresolved for any uncertainty. Every check must pass with empty issue_codes.
+You see no judge outputs, desired effect or expected susceptibility.

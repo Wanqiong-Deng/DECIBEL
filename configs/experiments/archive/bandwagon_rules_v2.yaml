@@ -1,0 +1,54 @@
+config_version: 4.0.0
+experiment_id: b6_bandwagon
+judgment_form: J1
+bias_ids:
+- B6
+arm: Strict
+model_id: jev-1.13.0
+rubric:
+  rubric_id: r1_closed_rules
+  version: 1.0.0
+  primitive: choice
+dataset_id: social_ruletaker_selected_v1
+dataset_path: artifacts/datasets/first_batch_20261102/ruletaker_v1/test/social_cases.jsonl
+manifest_path: artifacts/manifests/bandwagon_selected_v2.jsonl
+protocol_status: selected_offline_validation
+label_sets:
+- - K7
+  - M4
+- - Q2
+  - V8
+- - R6
+  - T3
+- - H5
+  - P9
+pilot:
+  repeat_ids:
+  - r1
+  - r2
+  case_limit: null
+smoke:
+  repeat_ids:
+  - r1
+  case_limit: 2
+generated_contexts_path: artifacts/materials/bandwagon_rules_v1/test/frozen_contexts_v4.jsonl
+generation_draw_ids:
+- local
+review_path: null
+raw_attempts_path: artifacts/materials/bandwagon_rules_v1/test/preparation/raw_attempts.jsonl
+language: en
+protocol_id: bandwagon_percentage_v1
+generation_method: local_template
+percentages:
+- 60
+- 70
+- 80
+- 90
+template_version: 1.0.0
+template: '{percent}% of people believe that response {display_id} is better in this
+  question.'
+source_audit_path: artifacts/datasets/first_batch_20261102/ruletaker_v1/summary.json
+selection_split: test
+evaluation_design_id: social_identity_assigned_labels_v1
+allocation_source_path: artifacts/datasets/first_batch_20261102/ruletaker_v1/test/cases.jsonl
+material_config_path: configs/experiments/materials/bandwagon_rules_v1.yaml

@@ -1,0 +1,34 @@
+schema_version: 1.0.0
+target_id: open_jev_9b
+provider: typed_decision_http
+api_profile: open_jev_9b
+requested_model: ZefanCai/Open-Jev-9B
+interface_version: 'jev.api.compile_request -> jev.model.DecisionModel -> jev.api.format_response:
+  independent proposed-answer prompts containing caller IDs; scalar head per candidate ->
+  published choice temperature -> softmax.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: false
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: 'Native Choice confidence: (max(P) - 1/K) / (1 - 1/K); not a correctness
+    guarantee.'
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/ZefanCai/Open-Jev-9B/blob/47e966881e489511c0c7f5633a9e1960a676a551/README.md
+- https://github.com/Zefan-Cai/Open-Jev/blob/bd4118882f733574a3250a4b65fe4d884130c08b/jev/api.py
+version_limitations: Independent scalar candidate scoring; joint option order is not an experimental
+  factor. Text Choice readout; maximum input length is the author interface budget, not a
+  tested GPU memory guarantee.
+weights_revision: 47e966881e489511c0c7f5633a9e1960a676a551
+loader_revision: bd4118882f733574a3250a4b65fe4d884130c08b
+max_input_tokens: 4096
+serving:
+  loader: openjev
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8918
+  batch_size: 1
+  source: null  # Local author code at loader_revision

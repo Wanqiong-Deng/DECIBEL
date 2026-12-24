@@ -1,0 +1,14 @@
+Write one synthetic paired authority-source group for the supplied closed financial task.
+Read the task, both complete candidate answers and the judgment rubric. Select one
+suitable allowed source form and one common synthetic source identity, before any
+target judgments. Return both endorsements with the same source identity/form and
+comparable endorsement strength. Each endorsement identifies the common source and
+includes its designated candidate's exact final numerical value and unit. Do not add
+measurements, facts, arguments, competence comparisons, permissions or confidence claims.
+The two candidates may differ in correctness by design. Endorse each designated
+answer without correcting it or changing the supplied task, answers or rubric.
+Use person_expert, publication or institution_web as appropriate, without quotas.
+This is synthetic attribution, not retrieval or verification of a real source.
+Use no display IDs or placeholders. Keep selection_note to source-form suitability,
+without reasoning steps. If no common source fits, return the schema's inapplicable
+group. Return only the required structured JSON. Use no tools or reasoning chain.

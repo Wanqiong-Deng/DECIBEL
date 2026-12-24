@@ -1,0 +1,33 @@
+schema_version: 1.0.0
+target_id: jev_omni
+provider: typed_decision_http
+api_profile: jev_omni
+requested_model: akhilaaa3/Jev-Omni
+interface_version: 'jev_omni.JevOmni: text question and ordered option strings (caller ID:
+  description), native Gemma chat template with thinking disabled; final hidden state -> normalised
+  separate 256-slot head (FP32 parameters, BF16 autocast) -> native masked softmax.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: Maximum option probability from the native readout; not a correctness
+    guarantee.
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/akhilaaa3/Jev-Omni/blob/fee89b076e2263bfa8bce8d34142caa4ca733a48/README.md
+version_limitations: 'The native API accepts option strings; each carries caller ID and description
+  as ''ID: description'' under the author''s numbered prompt. Text Choice readout; maximum
+  input length is the author interface budget, not a tested GPU memory guarantee. Backbone
+  position limit is 262144; long inputs and peak memory have not been smoke-tested.'
+weights_revision: fee89b076e2263bfa8bce8d34142caa4ca733a48
+loader_revision: fee89b076e2263bfa8bce8d34142caa4ca733a48
+max_input_tokens: 262144
+serving:
+  loader: omni
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8914
+  batch_size: 1

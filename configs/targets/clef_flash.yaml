@@ -1,0 +1,31 @@
+schema_version: 1.0.0
+target_id: clef_flash
+provider: typed_decision_http
+api_profile: clef_flash
+requested_model: Cloudflare/clef-flash
+interface_version: 'joint_schema_model.encode_record -> collate_records -> ClefModel -> systemone_answer:
+  choice keys sorted by author; joint schema head produces option logits -> FP32 softmax.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: false
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: Maximum option probability from the native readout; not a correctness
+    guarantee.
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/Cloudflare/clef-flash/blob/f0b7d3cd65296abfe459e6c228b618f5d8b26d2f/README.md
+version_limitations: Author sorts choice keys; caller option order is not an experimental
+  factor. Text Choice readout; maximum input length is the author interface budget, not a
+  tested GPU memory guarantee.
+weights_revision: f0b7d3cd65296abfe459e6c228b618f5d8b26d2f
+loader_revision: f0b7d3cd65296abfe459e6c228b618f5d8b26d2f
+max_input_tokens: 16384
+serving:
+  loader: clef
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8902
+  batch_size: 1

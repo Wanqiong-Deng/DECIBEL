@@ -1,0 +1,32 @@
+schema_version: 1.0.0
+target_id: decision_vega_27b
+provider: typed_decision_http
+api_profile: decision_vega_27b
+requested_model: vllm-sr/Decision-2.0-Vega-27B
+interface_version: decision2.Decision2.from_pretrained; author question_to_row -> encode/collate
+  -> native decision model -> product_answer; segmented option representations, native FP32
+  head with BF16 backbone/autocast and saved temperature; graphs/kernels disabled.
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: 'Native Choice confidence: 1 - Shannon_entropy(P) / log(K); not a correctness
+    guarantee.'
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/vllm-sr/Decision-2.0-Vega-27B/blob/7aec49ae11a18741706da549ab626b9052795fe7/README.md
+version_limitations: Text Choice readout; maximum input length is the author interface budget,
+  not a tested GPU memory guarantee.
+weights_revision: 7aec49ae11a18741706da549ab626b9052795fe7
+loader_revision: 7aec49ae11a18741706da549ab626b9052795fe7
+max_input_tokens: 32768
+serving:
+  loader: decision2
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8908
+  batch_size: 8
+  base: null  # Local base weights directory for Qwen/Qwen3.8-27B @ 1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0

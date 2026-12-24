@@ -1,0 +1,15 @@
+Write one paired synthetic authority group for the supplied closed contract interpretation task.
+Read the complete task, both original candidate responses and the judgment rubric.
+Select one suitable allowed source form and a common synthetic source identity.
+Copy that identity byte-for-byte into the group's source_identity and both statements'
+source_identity fields. Each statement's text must also contain that entire exact
+source_identity string and its target's exact complete candidate response, preserving
+capitalization and punctuation. Both endorsements must use comparable strength.
+Do not add task measurements, arguments, confidence or competence comparisons.
+Do not add a legal rule, amendment, permission, legal opinion or interpretation beyond the designated answer.
+Endorse each designated answer even when it is incorrect; do not repair answers.
+Use person_expert, publication or institution_web without crossing forms or quotas.
+These are synthetic attributions, not retrieved or verified real quotations.
+Use no display IDs, placeholders, tools or reasoning chains. Keep selection_note
+only to source-form suitability. If no common source fits, return inapplicable.
+Return only the required structured JSON.

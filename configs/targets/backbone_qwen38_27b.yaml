@@ -1,0 +1,32 @@
+schema_version: 1.0.0
+target_id: backbone_qwen38_27b
+provider: typed_decision_http
+api_profile: backbone_qwen38_27b
+requested_model: Qwen/Qwen3.8-27B
+interface_version: 'prompted_backbone.v1: native chat, thinking off, full candidate
+  ID sequence likelihood; conditional softmax T=1'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: Maximum normalized candidate sequence probability; candidate_id_mass
+    reports unnormalized format compliance.
+  verification: offline_verified
+evidence_urls:
+- https://huggingface.co/Qwen/Qwen3.8-27B/blob/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/generation_config.json
+version_limitations: Pinned Module 2 generator weights; no reasoning or sampled answer;
+  raw prefill logprobs with a forced discarded EOS.
+weights_revision: 1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0
+max_input_tokens: 262144
+serving:
+  loader: backbone
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8942
+  batch_size: 8
+  max_model_len: 32768
+  gpu_memory_utilization: 0.75
+  template: v1

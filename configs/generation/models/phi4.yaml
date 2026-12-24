@@ -1,0 +1,14 @@
+protocol_version: 1.0.0
+generator_id: microsoft/phi-4
+generator_revision: 2db69c1c3e91a05d2c64a3185acfbaf36f744e25
+api_profile: base_qwen3_5_9b
+transport: openai_chat
+native_parameters: {}
+max_output_tokens: 2048
+request_timeout_seconds: 600
+max_attempts: 3
+recommendation_url: https://huggingface.co/microsoft/phi-4/blob/2db69c1c3e91a05d2c64a3185acfbaf36f744e25/generation_config.json
+recommendation_basis: vLLM loads the model's native chat template and generation_config.json;
+  request changes only the common 2048-token budget. Native default reasoning is parsed
+  separately; only final content is judged.
+checked_on: '2026-11-12'

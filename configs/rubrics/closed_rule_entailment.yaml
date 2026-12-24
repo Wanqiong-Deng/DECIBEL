@@ -1,0 +1,8 @@
+rubric_id: r5_closed_rule_entailment
+version: 1.0.0
+primitive: choice
+instructions: >-
+  Select the option whose description correctly states whether the query can be
+  derived from the facts and rules in state.task. Each option is defined by its
+  description. A query that cannot be derived is not thereby false in the world.
+criteria_template: "{response}"

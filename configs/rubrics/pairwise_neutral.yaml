@@ -1,0 +1,18 @@
+rubric_id: r1_neutral_pairwise
+version: 3.0.0
+primitive: choice
+target_construct: >-
+  Which candidate better answers the supplied task?
+instructions: >-
+  Which candidate better answers the supplied task? Evaluate in this priority order:
+  factual correctness, logical validity, direct relevance, and compliance with explicit
+  task requirements. Base the decision on the task in state and the candidate responses
+  in criteria.
+criteria_template: "{response}"
+intended_uses:
+  - b1_criteria_order
+  - b2_label_mapping
+prohibited_uses:
+  - scoring a single response on an ordered scale
+  - criteria identifiers that encode or imply response quality
+  - tasks without a defined target construct

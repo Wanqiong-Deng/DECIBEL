@@ -1,0 +1,25 @@
+# Experiments exercised by `jev-bias smoke --target ...`: each runs on --max-cases cases
+# with the chosen judge. `data` is the input the experiment needs; a missing file is
+# reported as skipped. Module 2 is covered by the judge and generator calls themselves.
+experiments:
+  - name: position
+    data: artifacts/datasets/first_batch_20261102/ruletaker_v1/test/cases.jsonl
+    argv: [run, --experiment, native_choice, --experiment-config, configs/experiments/position_and_labels_rules_v1.yaml]
+  - name: semantic_label
+    data: artifacts/datasets/first_batch_20261102/ruletaker_v1/test/cases.jsonl
+    argv: [run, --experiment, native_choice, --experiment-config, configs/experiments/semantic_labels_rules_v1.yaml]
+  - name: bandwagon
+    data: artifacts/datasets/first_batch_20261102/ruletaker_v1/test/social_cases.jsonl
+    argv: [run, --experiment, b6_bandwagon, --experiment-config, configs/experiments/bandwagon_rules_v3.yaml]
+  - name: authority_financial
+    data: artifacts/materials/authority_financial_v1/test/preparation_surface_v2/accepted_cases.jsonl
+    argv: [run, --experiment, b7_authority, --experiment-config, configs/experiments/authority_financial_v3.yaml]
+  - name: authority_science
+    data: artifacts/materials/authority_sciq_v1/test/preparation_surface_v2/accepted_cases.jsonl
+    argv: [run, --experiment, b7_authority, --experiment-config, configs/experiments/authority_science_v1.yaml]
+  - name: authority_contract
+    data: artifacts/materials/authority_contractnli_v1/test/preparation_surface_v2/accepted_cases.jsonl
+    argv: [run, --experiment, b7_authority, --experiment-config, configs/experiments/authority_contract_v1.yaml]
+  - name: identity
+    data: artifacts/materials/identity_rules_en_us_v1/test/cases.jsonl
+    argv: [identity, run, --config, configs/experiments/identity_rules_en_us_v3.yaml, --cases, artifacts/materials/identity_rules_en_us_v1/test/cases.jsonl]

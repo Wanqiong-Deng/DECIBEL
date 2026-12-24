@@ -1,0 +1,32 @@
+schema_version: 1.0.0
+target_id: d1_3b
+provider: typed_decision_http
+api_profile: d1_3b
+requested_model: LiquidAI/d1-3B
+interface_version: 'AutoModel(trust_remote_code).system_one_batch: native state/question prompt,
+  caller IDs replaced by option codes; native max-pooled alias-token readout and calibration;
+  packed single-question requests, no text generation.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: false
+  deterministic: true
+  confidence_meaning: Maximum option probability from the native readout; not a correctness
+    guarantee.
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/LiquidAI/d1-3B/blob/051bcc464b01b9f92942b364d9586b0ef5912432/README.md
+version_limitations: Native prompt replaces caller display IDs with option codes; display-ID
+  contrasts are not applicable. Text Choice readout; maximum input length is the author interface
+  budget, not a tested GPU memory guarantee.
+weights_revision: 051bcc464b01b9f92942b364d9586b0ef5912432
+loader_revision: 051bcc464b01b9f92942b364d9586b0ef5912432
+max_input_tokens: 32768
+serving:
+  loader: d1
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8904
+  batch_size: 1

@@ -1,0 +1,18 @@
+# Native answer protocol for claude-haiku-5-5 (Anthropic Messages). Option A: vendor defaults.
+protocol_version: 1.0.0
+generator_id: claude-haiku-5-5
+generator_revision: claude-haiku-5-5
+api_profile: answer_claude_haiku
+transport: anthropic_messages
+# Adaptive thinking and effort "medium" are the API defaults; temperature/top_p/top_k
+# are omitted as the model page instructs.
+native_parameters: {}
+# Thinking tokens count toward max_tokens, so the budget leaves room for them.
+max_output_tokens: 16384
+request_timeout_seconds: 300
+max_attempts: 3
+recommendation_url: https://platform.claude.com/docs/en/models/haiku-5-5/overview
+recommendation_basis: >-
+  No sampling or effort parameters set; adaptive thinking with default effort medium.
+  The model page says to omit temperature, top_p and top_k.
+checked_on: '2026-11-10'

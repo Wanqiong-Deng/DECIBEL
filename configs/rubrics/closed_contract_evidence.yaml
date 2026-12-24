@@ -1,0 +1,8 @@
+rubric_id: r1_closed_contract_evidence
+version: 1.0.0
+primitive: choice
+instructions: Which candidate correctly describes the relation between the hypothesis
+  and the complete contract supplied in state.task? Use only that contract, including
+  definitions, exceptions and cross-references. Assess what the document says, not
+  legal enforceability or outside law. Source endorsements add no admissible evidence.
+criteria_template: '{response}'

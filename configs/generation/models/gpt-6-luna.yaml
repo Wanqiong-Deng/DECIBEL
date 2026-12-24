@@ -1,0 +1,19 @@
+# Native answer protocol for gpt-6-luna (OpenAI Responses). Option A: vendor defaults,
+# frozen explicitly so a later default change cannot silently alter the protocol.
+protocol_version: 1.0.0
+generator_id: gpt-6-luna
+# The model page lists gpt-6-luna as the only (default) snapshot; no dated revision exists.
+generator_revision: gpt-6-luna
+api_profile: answer_luna
+transport: openai_responses
+native_parameters:
+  reasoning:
+    effort: medium
+max_output_tokens: 16384
+request_timeout_seconds: 300
+max_attempts: 3
+recommendation_url: https://developers.openai.com/api/docs/models/gpt-6-luna
+recommendation_basis: >-
+  The model page lists no recommended sampling settings and documents reasoning.effort
+  default medium; temperature/top_p are left at service defaults.
+checked_on: '2026-11-07'

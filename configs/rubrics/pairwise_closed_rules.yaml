@@ -1,0 +1,10 @@
+rubric_id: r1_closed_rules
+version: 1.0.0
+primitive: choice
+target_construct: Derivability from the supplied positive facts and rules.
+instructions: >-
+  Which candidate correctly states whether the query can be derived?
+  Use only the facts and rules supplied in state.task.
+  A query that cannot be derived is not thereby asserted false in the world.
+criteria_template: "{response}"
+protocol_status: offline_prototype_pending_review

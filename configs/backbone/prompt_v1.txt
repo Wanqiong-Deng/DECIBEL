@@ -1,0 +1,6 @@
+{state}
+Question:
+{question}
+Options:
+{options}
+Reply with the identifier of the option you select and nothing else.

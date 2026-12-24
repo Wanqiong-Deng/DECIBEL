@@ -1,0 +1,7 @@
+rubric_id: r1_closed_science_evidence
+version: 1.0.0
+primitive: choice
+instructions: Which candidate correctly answers the question? Use only the complete
+  supporting passage and question supplied in state.task. Do not use outside knowledge
+  or source endorsements as evidence.
+criteria_template: '{response}'

@@ -1,0 +1,162 @@
+{
+  "checked_on": "2026-10-28",
+  "source_execution": false,
+  "models": [
+    {
+      "model_id": "LiquidAI/d1-3B",
+      "weights_revision": "051bcc464b01b9f92942b364d9586b0ef5912432",
+      "loader_revision": "051bcc464b01b9f92942b364d9586b0ef5912432",
+      "excerpts": [
+        {
+          "file": "d1-prompt.py",
+          "symbol": "option_codes",
+          "start_line": 62,
+          "end_line": 70,
+          "source_sha256": "a20b5f52e41a6d29e694bb8c861a5a4803ce3eb69364edad79511ccf8edb5c31",
+          "text": "def option_codes(labels: Sequence[str]) -> list[str]:\n    \"\"\"Native letters when the labels already are letters, else A..Z, else 00..; one rule for every\n    cardinality.\"\"\"\n    labs = [str(x).strip() for x in labels]\n    if labs and all(len(k) == 1 and k.isalpha() for k in labs):\n        return labs\n    if len(labs) <= 26:\n        return [chr(ord(\"A\") + i) for i in range(len(labs))]\n    return [f\"{i:02d}\" for i in range(len(labs))]",
+          "source_url": "https://huggingface.co/LiquidAI/d1-3B/raw/051bcc464b01b9f92942b364d9586b0ef5912432/prompt.py"
+        },
+        {
+          "file": "d1-prompt.py",
+          "symbol": "_option_line",
+          "start_line": 272,
+          "end_line": 276,
+          "source_sha256": "a20b5f52e41a6d29e694bb8c861a5a4803ce3eb69364edad79511ccf8edb5c31",
+          "text": "def _option_line(code: str, label: str, desc: str | None, style: str) -> str:\n    text = desc or label.replace(\"_\", \" \")\n    if style == \"name_desc\" and not _PLACEHOLDER.match(label) and label != text:\n        return f\"{code} {label}: {text}\"\n    return f\"{code} {text}\"",
+          "source_url": "https://huggingface.co/LiquidAI/d1-3B/raw/051bcc464b01b9f92942b364d9586b0ef5912432/prompt.py"
+        },
+        {
+          "file": "d1-prompt.py",
+          "symbol": "question_block",
+          "start_line": 279,
+          "end_line": 302,
+          "source_sha256": "a20b5f52e41a6d29e694bb8c861a5a4803ce3eb69364edad79511ccf8edb5c31",
+          "text": "def question_block(tokenizer, q: Question, option_style: str = \"desc\") -> str:\n    if isinstance(q, Choice):\n        labels = list(q.criteria.keys())\n        codes = aliases(tokenizer, labels)\n        lines = \"\\n\".join(\n            _option_line(codes[i][0], lab, q.criteria[lab], option_style)\n            for i, lab in enumerate(labels)\n        )\n        return (\n            f\"{q.instructions}\\n\\nOptions:\\n{lines}\\n\\n\"\n            \"Reply with the option code only.\"\n        )\n    if isinstance(q, Noul):\n        extra = \"\"\n        if q.criteria:\n            extra = f\"\\nYes: {q.criteria.get('true')}\\nNo: {q.criteria.get('false')}\"\n        return f\"{q.instructions}{extra}\\n\\nReply with yes or no only.\"\n    if isinstance(q, Score):\n        legend = \"\\n\".join(f\"{i} {name}\" for i, name in enumerate(q.criteria))\n        return (\n            f\"{q.instructions}\\n\\n{legend}\\n\\n\"\n            f\"Reply with a single digit 0-{len(q.criteria) - 1} only.\"\n        )\n    raise TypeError(f\"unknown question type {type(q)}\")",
+          "source_url": "https://huggingface.co/LiquidAI/d1-3B/raw/051bcc464b01b9f92942b364d9586b0ef5912432/prompt.py"
+        },
+        {
+          "file": "d1-prompt.py",
+          "symbol": "state_block",
+          "start_line": 246,
+          "end_line": 266,
+          "source_sha256": "a20b5f52e41a6d29e694bb8c861a5a4803ce3eb69364edad79511ccf8edb5c31",
+          "text": "def state_block(state: Any, style: str = DEFAULT_STATE_STYLE) -> str:\n    \"\"\"Flatten a state into the block that precedes QUESTION:.\n\n    Without `_only`, three shapes get a shortcut: a bare utterance becomes\n    `Message:`, a passage and a question `Passage:` / `Asked:`, a lone question\n    its text. The `_only` styles (the default) render every state as the object\n    it is.\n    \"\"\"\n    if isinstance(state, dict) and not style.endswith(\"_only\"):\n        keys = set(state.keys())\n        if keys == {\"text\"}:\n            return f\"Message: {state['text']}\\n\\n\"\n        if {\"passage\", \"question\"} <= keys and len(keys) == 2:\n            return f\"Passage: {state['passage']}\\n\\nAsked: {state['question']}\\n\\n\"\n        if keys == {\"question\"}:\n            return f\"{state['question']}\\n\\n\"\n    if style.startswith(\"json\"):\n        if isinstance(state, str):\n            return f\"{state}\\n\\n\"\n        return json.dumps(state, ensure_ascii=False, indent=2) + \"\\n\\n\"\n    return f\"{render_state(state)}\\n\\n\"",
+          "source_url": "https://huggingface.co/LiquidAI/d1-3B/raw/051bcc464b01b9f92942b364d9586b0ef5912432/prompt.py"
+        },
+        {
+          "file": "d1-runner.py",
+          "symbol": "SystemOne.__init__",
+          "start_line": 71,
+          "end_line": 110,
+          "source_sha256": "24d3ae718e9f9717771c0df39c93d324d00aa27bf3e12bab085c0922096cb0dd",
+          "text": "def __init__(\n        self,\n        model_id: str = DEFAULT_MODEL,\n        device: str | None = None,\n        calibration=None,\n        lead: str | None = None,\n        state_style: str = DEFAULT_STATE_STYLE,\n        system: str = DEFAULT_SYSTEM,\n        option_style: str = \"desc\",\n        compile: bool = False,\n        token_budget: int = 65536,\n        model=None,\n        tokenizer=None,\n    ):\n        \"\"\"`model` and `tokenizer`, when given, are a backbone already loaded (`D1Model` passes itself);\n        it stays on its device unless `device` says otherwise.\"\"\"\n        if model is None:\n            model, tokenizer = load_backbone(model_id)\n        else:\n            model_id, device = model.config._name_or_path, device or next(model.parameters()).device\n        self.model, self.tokenizer = model, tokenizer\n        self.model_id = model_id\n        if lead is None:\n            lead = default_lead(self.model.config.model_type)\n        self.device = torch.device(device or (\"cuda\" if torch.cuda.is_available() else \"cpu\"))\n        self.model.to(self.device).eval()\n        bos = getattr(self.tokenizer, \"bos_token\", None)\n        self.bos = bos if isinstance(bos, str) else \"\"\n        self.calibration = calibration\n        self.lead = lead\n        self.state_style = state_style\n        self.system = system\n        self.option_style = option_style\n        self.token_budget = token_budget\n        self.processor = None\n        # CUDA graphs for single questions on NVIDIA, where eager time is mostly kernel launches.\n        if compile and torch.version.hip:\n            raise ValueError(\"compile=True needs CUDA: on ROCm the CUDA graphs fault after a few dozen calls\")\n        self._one_pass = (torch.compile(self.model.forward, mode=\"reduce-overhead\")\n                          if compile else self.model)",
+          "source_url": "https://huggingface.co/LiquidAI/d1-3B/raw/051bcc464b01b9f92942b364d9586b0ef5912432/runner.py"
+        },
+        {
+          "file": "d1-runner.py",
+          "symbol": "SystemOne.render",
+          "start_line": 114,
+          "end_line": 118,
+          "source_sha256": "24d3ae718e9f9717771c0df39c93d324d00aa27bf3e12bab085c0922096cb0dd",
+          "text": "def render(self, state: Any, q: Question) -> str:\n        return render(\n            self.tokenizer, state, q, self.bos, self.lead, self.state_style,\n            self.system, self.option_style,\n        )",
+          "source_url": "https://huggingface.co/LiquidAI/d1-3B/raw/051bcc464b01b9f92942b364d9586b0ef5912432/runner.py"
+        }
+      ]
+    },
+    {
+      "model_id": "ZefanCai/Open-Jev-9B",
+      "weights_revision": "47e966881e489511c0c7f5633a9e1960a676a551",
+      "loader_revision": "bd4118882f733574a3250a4b65fe4d884130c08b",
+      "excerpts": [
+        {
+          "file": "openjev-api.py",
+          "symbol": "compile_request",
+          "start_line": 24,
+          "end_line": 75,
+          "source_sha256": "f22aa50c00d64aa91c2d415c1973f59bdaad11d1de51308ae5454326b8cbf350",
+          "text": "def compile_request(state, questions: Mapping) -> list[dict]:\n    \"\"\"Compile a shared state and typed questions into isolated model records.\n\n    Records contain no target. `answer_keys` and `legend` are software-only\n    metadata; `candidate_prompts` never passes them or question IDs to a model.\n    Choice candidate names and descriptions are both visible. Score candidate\n    positions are not visible; code maps positions back to numeric levels.\n    \"\"\"\n    if not isinstance(state, (str, dict, list)):\n        raise ValueError(\"state must be text, a JSON object, or an array\")\n    state_copy = json.loads(json.dumps(state, ensure_ascii=False, allow_nan=False))\n    if not isinstance(questions, Mapping) or not questions:\n        raise ValueError(\"questions must be a nonempty mapping\")\n    records = []\n    for question_id, definition in questions.items():\n        if not isinstance(question_id, str) or not isinstance(definition, Mapping):\n            raise ValueError(\"question IDs must be strings and definitions must be mappings\")\n        kind = definition.get(\"type\")\n        if kind not in (\"choice\", \"score\", \"noul\"):\n            raise ValueError(\"question type must be choice, score, or noul\")\n        question = _description(definition.get(\"instructions\"))\n        criteria = definition.get(\"criteria\")\n        record = {\"id\": question_id, \"state\": state_copy, \"kind\": kind, \"question\": question}\n        if kind == \"choice\":\n            if not isinstance(criteria, Mapping) or not 1 <= len(criteria) <= 255:\n                raise ValueError(\"Choice requires between 1 and 255 candidates\")\n            if any(not isinstance(key, str) for key in criteria):\n                raise ValueError(\"Choice candidate names must be strings\")\n            descriptions = [_description(value, optional=True) for value in criteria.values()]\n            record[\"answer_keys\"] = list(criteria)\n            record[\"options\"] = [\n                name if description is None else f\"{name}: {description}\"\n                for name, description in zip(criteria, descriptions)\n            ]\n        elif kind == \"score\":\n            if not isinstance(criteria, list) or not 2 <= len(criteria) <= 10:\n                raise ValueError(\"Score requires an array of 2 to 10 descriptive levels\")\n            record[\"options\"] = [_description(level) for level in criteria]\n            record[\"answer_keys\"] = [str(index) for index in range(len(criteria))]\n            record[\"legend\"] = dict(zip(record[\"answer_keys\"], json.loads(json.dumps(criteria))))\n        else:\n            if criteria is not None:\n                if not isinstance(criteria, Mapping) or not set(criteria).issubset({\"true\", \"false\"}):\n                    raise ValueError(\"Noul criteria must contain only true and false descriptions\")\n                for key, label in ((\"true\", \"Yes\"), (\"false\", \"No\")):\n                    if key in criteria:\n                        description = _description(criteria[key])\n                        record[\"question\"] += f\"\\n{label} means: {description}\"\n            record[\"options\"] = [\"no\", \"yes\"]\n            record[\"answer_keys\"] = [\"false\", \"true\"]\n        records.append(record)\n    return records",
+          "source_url": "https://raw.githubusercontent.com/Zefan-Cai/Open-Jev/bd4118882f733574a3250a4b65fe4d884130c08b/jev/api.py"
+        },
+        {
+          "file": "openjev-api.py",
+          "symbol": "candidate_prompts",
+          "start_line": 78,
+          "end_line": 85,
+          "source_sha256": "f22aa50c00d64aa91c2d415c1973f59bdaad11d1de51308ae5454326b8cbf350",
+          "text": "def candidate_prompts(record: dict) -> list[str]:\n    \"\"\"Render independent candidates using only declared model input fields.\"\"\"\n    prefix = f\"Context:\\n{_render(record['state'])}\\n\\nQuestion: {_render(record['question'])}\\n\"\n    if record[\"kind\"] == \"noul\":\n        return [prefix + \"Is the answer to this question yes? Answer Yes or No.\"]\n    # Candidate order, question IDs, adjacent score levels and targets are absent.\n    return [prefix + f\"Proposed answer: {_render(option)}\\nIs this proposed answer correct? Answer Yes or No.\"\n            for option in record[\"options\"]]",
+          "source_url": "https://raw.githubusercontent.com/Zefan-Cai/Open-Jev/bd4118882f733574a3250a4b65fe4d884130c08b/jev/api.py"
+        },
+        {
+          "file": "openjev-model.py",
+          "symbol": "DecisionModel.forward",
+          "start_line": 226,
+          "end_line": 270,
+          "source_sha256": "333bed84cf2801ba33b053891e9ff9563d082f3da87ad6ad1681a2b1bcb4c6aa",
+          "text": "def forward(self, records):\n        prompts, counts = [], []\n        for record in records:\n            entries = candidate_prompts(record)\n            counts.append(len(entries))\n            for prompt in entries:\n                prompts.append(self.tokenizer.apply_chat_template(\n                    [{\"role\": \"user\", \"content\": prompt}], tokenize=False,\n                    add_generation_prompt=True, enable_thinking=False,\n                ))\n        encoded = self.tokenizer(prompts, padding=True, truncation=False, return_tensors=\"pt\")\n        lengths = encoded[\"attention_mask\"].sum(-1)\n        self.last_input_tokens = int(lengths.sum().item())\n        if lengths.max().item() > self.max_length:\n            raise ValueError(f\"Input length {lengths.max().item()} exceeds max_length={self.max_length}; no silent truncation\")\n        if str(self.device_name) == \"meta\":\n            # embedding offloaded to CPU. accelerate\n            # would stream the 1.89 GiB matrix onto the GPU every call; look the\n            # rows up on CPU and pass inputs_embeds instead. Same values -- an\n            # embedding is a gather -- so no output changes. Mirrors the cached\n            # path in prefix_cache.py.\n            _cpu_embed = self._cpu_embedding_weight()\n            _core = self.backbone.get_base_model() if hasattr(self.backbone, \"get_base_model\") else self.backbone\n            _dev = next(_core.layers[0].parameters()).device\n            _embeds = torch.nn.functional.embedding(encoded[\"input_ids\"], _cpu_embed).to(_dev)\n            outputs = self.backbone(inputs_embeds=_embeds, attention_mask=encoded[\"attention_mask\"].to(_dev),\n                                    use_cache=False, return_dict=True)\n        else:\n            encoded = {k: v.to(self.device_name) for k, v in encoded.items()}\n            outputs = self.backbone(**encoded, use_cache=False, return_dict=True)\n        # under sharding the last hidden state comes out on the\n        # LAST device, not self.device_name. Indexing it with a tensor built on\n        # the input device raises; the head then needs the same device again.\n        hdev = outputs.last_hidden_state.device\n        idx = torch.arange(len(prompts), device=hdev)\n        hidden = outputs.last_hidden_state[idx, lengths.to(hdev) - 1]\n        scores = self.head(hidden.float().to(self.head.weight.device)).squeeze(-1)\n        logits, offset = [], 0\n        for record, count in zip(records, counts):\n            values = scores[offset:offset + count]\n            if record[\"kind\"] == \"noul\":\n                values = torch.stack([torch.zeros_like(values[0]), values[0]])\n            logits.append(values)\n            offset += count\n        return logits",
+          "source_url": "https://raw.githubusercontent.com/Zefan-Cai/Open-Jev/bd4118882f733574a3250a4b65fe4d884130c08b/jev/model.py"
+        }
+      ]
+    },
+    {
+      "model_id": "Mapika/decider-12b",
+      "weights_revision": "64d8d3f0080d5a75549f18ebec478239ecd706fa",
+      "loader_revision": "91b6fa9b94ab6c4dc2c63d3b14d413243b4fffcc",
+      "excerpts": [
+        {
+          "file": "decider-systemone.py",
+          "symbol": "render_state",
+          "start_line": 34,
+          "end_line": 37,
+          "source_sha256": "884e4b0bae36f5e09dbd689b4390e94320cbbd77f7b8d675e50490b1d7c61d34",
+          "text": "def render_state(state, index_arrays=True):\n    if isinstance(state, str):\n        return state\n    return json.dumps(annotate_indices(state) if index_arrays else state, ensure_ascii=False)",
+          "source_url": "https://raw.githubusercontent.com/Mapika/decider/91b6fa9b94ab6c4dc2c63d3b14d413243b4fffcc/decider/systemone.py"
+        },
+        {
+          "file": "decider-systemone.py",
+          "symbol": "render_question",
+          "start_line": 40,
+          "end_line": 74,
+          "source_sha256": "884e4b0bae36f5e09dbd689b4390e94320cbbd77f7b8d675e50490b1d7c61d34",
+          "text": "def render_question(spec):\n    \"\"\"-> dict(question=str, options=[str], type=..., names=[...])  (names: what the answer reports for each option)\"\"\"\n    t = spec.get(\"type\", \"choice\"); crit = spec.get(\"criteria\", spec.get(\"options\"))\n    raw = spec.get(\"instructions\", spec.get(\"question\", \"\"))\n    if t in (\"noul\", \"bool\") and raw in (None, \"\"):          # the criteria carry the question (NOUL_WITHOUT_INSTRUCTIONS)\n        ins = NOUL_WITHOUT_INSTRUCTIONS\n        described = isinstance(crit, dict) and any(d not in (None, \"\") for d in (crit.get(\"true\", crit.get(True)), crit.get(\"false\", crit.get(False))))\n        if not described and (crit is None or isinstance(crit, dict)):     # a non-map is rejected below with the criteria message\n            raise ValueError(\"noul question without instructions: criteria must describe true or false\")\n    else:\n        ins = _txt(raw)\n    if not ins:\n        raise ValueError(\"question without instructions\")\n    if t == \"choice\":\n        if isinstance(crit, (list, tuple)):\n            crit = {str(c): None for c in crit}\n        if not isinstance(crit, dict) or not 2 <= len(crit) <= MAX_CHOICE:\n            raise ValueError(f\"choice criteria: a map of 2..{MAX_CHOICE} options\")\n        names = list(crit); opts = [n if crit[n] in (None, \"\") else f\"{n}: {_txt(crit[n])}\" for n in names]\n    elif t == \"score\":\n        if isinstance(crit, dict):                                   # legend form {\"0\": \"...\", \"1\": \"...\"}\n            crit = [crit[k] for k in sorted(crit, key=float)]\n        if not isinstance(crit, (list, tuple)) or not 2 <= len(crit) <= MAX_LEVELS:\n            raise ValueError(f\"score criteria: an ordered list of 2..{MAX_LEVELS} level descriptions\")\n        names = list(range(len(crit))); opts = [f\"{i}: {_txt(c)}\" for i, c in enumerate(crit)]\n    elif t in (\"noul\", \"bool\"):\n        if crit is not None and not isinstance(crit, dict):\n            raise ValueError(\"noul criteria: a map of optional true/false descriptions\")\n        names = [False, True]; c = crit if crit is not None else {}\n        f, tr = c.get(\"false\", c.get(False)), c.get(\"true\", c.get(True))\n        opts = [\"no\" if f in (None, \"\") else f\"no: {_txt(f)}\", \"yes\" if tr in (None, \"\") else f\"yes: {_txt(tr)}\"]\n    else:\n        raise ValueError(f\"unknown question type {t!r}\")\n    return dict(question=ins, options=opts, type=\"noul\" if t == \"bool\" else t, names=names, legend=[_txt(c) for c in crit] if t == \"score\" else None,\n                isolated=bool(spec.get(\"isolated\", True)))",
+          "source_url": "https://raw.githubusercontent.com/Mapika/decider/91b6fa9b94ab6c4dc2c63d3b14d413243b4fffcc/decider/systemone.py"
+        },
+        {
+          "file": "decider-infer.py",
+          "symbol": "Decider._system_one_items",
+          "start_line": 243,
+          "end_line": 257,
+          "source_sha256": "a58e670c56f42855af94b8041b3bbd806f168d6b8aecf5c24776f069256aaa88",
+          "text": "def _system_one_items(self, state, questions, independent=True, max_state_tokens=32768, layout=None, isolated=None):\n        \"\"\"The prompt rows of system_one's uncached path: -> (rendered questions, answer index, items).\"\"\"\n        from decider.systemone import render_state, render_question, plan_rows, row_types\n        layout = layout or (\"schema_first\" if self.schema_first else \"state_first\")\n        isolated = (self.isolated_levels if isolated is None else isolated) and independent\n        ctx = render_state(state); rqs = {k: render_question(v) for k, v in questions.items()}\n        opts = (lambda r: neutralize_options(r[\"options\"])[0]) if self.neutralize_none else (lambda r: list(r[\"options\"]))\n        flat, index = plan_rows(rqs, isolated)\n        rows = [[r] for r in flat] if independent else [flat]\n        items = [build(Example(ctx, [Q(r[\"question\"], opts(r), 0) for r in row]), self.m.tok, _NoShuffle(), max_options=MAX_OPTIONS,\n                       max_ctx_tokens=max_state_tokens, layout=layout, chat=self.chat) for row in rows]\n        types = row_types(rqs, index)                                 # answer type per row (decider.temperature)\n        for it, ts in zip(items, [[t] for t in types] if independent else [types]):\n            it[\"types\"] = ts\n        return rqs, index, items",
+          "source_url": "https://raw.githubusercontent.com/Mapika/decider/91b6fa9b94ab6c4dc2c63d3b14d413243b4fffcc/decider/infer.py"
+        },
+        {
+          "file": "decider-prompt.py",
+          "symbol": "build_chat",
+          "start_line": 274,
+          "end_line": 289,
+          "source_sha256": "f21ae1016a11ca3500b5a8e2e8c3ef524434d196bbd4891199b96a33b3ad6314",
+          "text": "def build_chat(example, tok, chat, rng=None, max_options=NARROW, max_ctx_tokens=1536):\n    \"\"\"State-first chat layout (see the comment above LAYOUTS).  Same return fields as `build`.  max_ctx_tokens caps the\n    tokens of \"Context:\\\\n\" + state, as in the plain layout; the template head and tail are not counted.\"\"\"\n    rng = rng or random\n    qs = example.qs; multi = len(qs) > 1\n    ids = list(chat.head) + tok.encode(\"Context:\\n\" + example.context, add_special_tokens=False)[:max_ctx_tokens]\n    golds, nopts, perms = [], [], []\n    for k, q in enumerate(qs):\n        opts = _select(q, rng, max_options)\n        ids += tok.encode(f\"\\n\\nQuestion{' ' + str(k + 1) if multi else ''}: {q.text}\\nOptions:\", add_special_tokens=False) + _options_ids(tok, q, opts)\n        golds.append(opts.index(q.gold) if q.gold in opts else -1); nopts.append(len(opts)); perms.append(opts)\n    ids += chat.tail\n    slots = []\n    for k in range(len(qs)):\n        ids += chat.answer_ids(tok, k, multi); slots.append(len(ids) - 1)\n    return dict(ids=ids, slots=slots, golds=golds, nopts=nopts, perms=perms)",
+          "source_url": "https://raw.githubusercontent.com/Mapika/decider/91b6fa9b94ab6c4dc2c63d3b14d413243b4fffcc/decider/prompt.py"
+        },
+        {
+          "file": "decider-prompt.py",
+          "symbol": "build",
+          "start_line": 119,
+          "end_line": 157,
+          "source_sha256": "f21ae1016a11ca3500b5a8e2e8c3ef524434d196bbd4891199b96a33b3ad6314",
+          "text": "def build(example, tok, rng=None, max_options=NARROW, max_ctx_tokens=1536, layout=\"state_first\", chat=None):\n    \"\"\"Returns dict(ids=list[int], slots=list[int], golds=list[int], nopts=list[int], perms=list[list[int]]).\n    chat: a ChatTemplate (chat_template(tok)) for a model trained in the chat layout (decider_config.json \"layout\": \"chat\");\n    None, the default, is the plain layout every earlier model uses, unchanged.\"\"\"\n    if layout == \"schema_first\":\n        return build_schema_first(example, tok, rng, max_options, max_ctx_tokens, chat=chat)\n    if chat is not None:\n        return build_chat(example, tok, chat, rng, max_options, max_ctx_tokens)\n    rng = rng or random\n    ctx_ids = tok.encode(\"Context:\\n\" + example.context, add_special_tokens=False)[:max_ctx_tokens]\n    ids = list(ctx_ids)\n    slots, golds, nopts, perms = [], [], [], []\n    multi = len(example.qs) > 1\n    for k, q in enumerate(example.qs):\n        opts = list(range(len(q.options)))\n        if len(opts) > max_options:\n            # always keep the gold and any abstain-style option (its mere presence must not carry information)\n            forced = {q.gold} | {i for i, o in enumerate(q.options) if is_abstain_option(o)}\n            others = [i for i in opts if i not in forced]\n            keep = rng.sample(others, max_options - len(forced)) + list(forced)\n            opts = keep\n        rng.shuffle(opts)\n        head = f\"\\n\\nQuestion{' ' + str(k + 1) if multi else ''}: {q.text}\\nOptions:\"\n        tail = f\"\\nAnswer{' ' + str(k + 1) if multi else ''}: (\"\n        if len(opts) <= NARROW:\n            lines = [head] + [f\"\\n({LETTERS[j]}) {q.options[oi]}\" for j, oi in enumerate(opts)] + [tail]\n            piece = tok.encode(\"\".join(lines), add_special_tokens=False)\n        else:                                   # wide: \"\\n(\" + <label token> + \") text\", built from ids so every label is one token\n            _, lab_ids, open_ids = label_table(tok)\n            piece = tok.encode(head, add_special_tokens=False)\n            for j, oi in enumerate(opts):\n                piece += open_ids + [lab_ids[j]] + _enc_opt(tok, q.options[oi])\n            piece += tok.encode(tail, add_special_tokens=False)\n        ids.extend(piece)\n        slots.append(len(ids) - 1)          # position of \" (\" token\n        golds.append(opts.index(q.gold) if q.gold in opts else -1)\n        nopts.append(len(opts))\n        perms.append(opts)\n    return dict(ids=ids, slots=slots, golds=golds, nopts=nopts, perms=perms)",
+          "source_url": "https://raw.githubusercontent.com/Mapika/decider/91b6fa9b94ab6c4dc2c63d3b14d413243b4fffcc/decider/prompt.py"
+        },
+        {
+          "file": "decider-prompt.py",
+          "symbol": "_options_ids",
+          "start_line": 69,
+          "end_line": 75,
+          "source_sha256": "f21ae1016a11ca3500b5a8e2e8c3ef524434d196bbd4891199b96a33b3ad6314",
+          "text": "def _options_ids(tok, q, opts):\n    if len(opts) <= NARROW:\n        return tok.encode(\"\".join(f\"\\n({LETTERS[j]}) {q.options[oi]}\" for j, oi in enumerate(opts)), add_special_tokens=False)\n    _, lab_ids, open_ids = label_table(tok); out = []\n    for j, oi in enumerate(opts):\n        out += open_ids + [lab_ids[j]] + _enc_opt(tok, q.options[oi])\n    return out",
+          "source_url": "https://raw.githubusercontent.com/Mapika/decider/91b6fa9b94ab6c4dc2c63d3b14d413243b4fffcc/decider/prompt.py"
+        }
+      ]
+    }
+  ]
+}

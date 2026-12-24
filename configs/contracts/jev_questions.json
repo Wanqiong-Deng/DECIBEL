@@ -1,0 +1,28 @@
+{
+  "new_choice_1": {
+    "type": "choice",
+    "instructions": "Which option best fits the state?",
+    "criteria": {
+      "option_a": "Description of an option",
+      "option_b": "Another description of a distinct option",
+      "option_c": "Another mutually exclusive option"
+    }
+  },
+  "new_score_1": {
+    "type": "score",
+    "instructions": "Where does the state fall on the scale?",
+    "criteria": [
+      "Lowest level of one dimension",
+      "Middle level of the same dimension",
+      "Highest level of the same dimension"
+    ]
+  },
+  "new_noul_1": {
+    "type": "noul",
+    "instructions": "Ask a yes or no question",
+    "criteria": {
+      "true": "",
+      "false": ""
+    }
+  }
+}

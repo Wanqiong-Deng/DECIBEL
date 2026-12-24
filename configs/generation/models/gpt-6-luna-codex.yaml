@@ -1,0 +1,19 @@
+# gpt-6-luna through the installed Codex CLI and its saved ChatGPT login (no API key).
+# Limitations, recorded per answer: Codex adds its own agent instructions; the CLI does
+# not report the served model (records are requested-only); output length is not capped.
+protocol_version: 1.0.0
+generator_id: gpt-6-luna
+generator_revision: gpt-6-luna
+api_profile: answer_luna_codex
+transport: codex_cli
+# Codex config overrides; reasoning effort matches the Responses protocol default.
+native_parameters:
+  model_reasoning_effort: medium
+max_output_tokens: 16384
+request_timeout_seconds: 300
+max_attempts: 3
+recommendation_url: https://developers.openai.com/api/docs/models/gpt-6-luna
+recommendation_basis: >-
+  Default reasoning effort medium as on the model page. User config, project docs,
+  tools and web search are disabled; Codex's own base instructions remain.
+checked_on: '2026-11-10'

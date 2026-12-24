@@ -1,0 +1,33 @@
+schema_version: 1.0.0
+target_id: jeff_medium
+provider: typed_decision_http
+api_profile: jeff_medium
+requested_model: jgeuter/Jeff-1.0-Medium
+interface_version: 'jeff.model.JeffModel: SemIf messages with ordered descriptions prefixed
+  by caller IDs; final hidden state -> separate FP32 slot head -> softmax -> published choice
+  serving rule.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: Maximum option probability from the native readout; not a correctness
+    guarantee.
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/jgeuter/Jeff-1.0-Medium/blob/1fcdb4d648eec28c4f95f2a1cf2fd0e456a556cb/README.md
+- https://github.com/j-geuter/jeff-serve/blob/a934af623dbf11e17367485d002efddd1570071b/src/jeff/model.py
+version_limitations: Text Choice readout; maximum input length is the author interface budget,
+  not a tested GPU memory guarantee.
+weights_revision: 1fcdb4d648eec28c4f95f2a1cf2fd0e456a556cb
+loader_revision: a934af623dbf11e17367485d002efddd1570071b
+max_input_tokens: 8192
+serving:
+  loader: jeff
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8911
+  batch_size: 1
+  source: null  # Local author code at loader_revision

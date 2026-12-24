@@ -1,0 +1,29 @@
+config_version: 3.0.0
+experiment_id: native_choice
+judgment_form: J2
+bias_ids:
+- B2b
+arm: Strict
+model_id: jev-1.13.0
+rubric:
+  rubric_id: r5_closed_rule_entailment
+  version: 1.0.0
+  primitive: choice
+dataset_id: ruletaker_positive_v1
+dataset_path: artifacts/datasets/first_batch_20261102/ruletaker_v1/test/cases.jsonl
+manifest_path: artifacts/manifests/selected_semantic_v1.jsonl
+design_id: derivability_semantic_labels_v1
+conditions_per_case: 24
+pilot:
+  repeat_ids:
+  - r1
+  - r2
+  - r3
+  case_limit: null
+smoke:
+  repeat_ids:
+  - r1
+  case_limit: 2
+data_status: selected_dataset
+source_audit_path: artifacts/datasets/first_batch_20261102/ruletaker_v1/summary.json
+selection_split: test

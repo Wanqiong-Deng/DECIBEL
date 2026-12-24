@@ -1,0 +1,101 @@
+# Local settings and credentials. Keep the shareable variable-name example.
+.DS_Store
+.env
+.env.*
+!.env.example
+/.codex/
+/.aws/
+/.ssh/
+
+# Python environments, caches, and generated build/test files.
+.venv/
+.venv-data/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+/build/
+/dist/
+
+# Local downloads and model weights, not experiment metadata or results.
+/.cache/
+/model_weights/
+*.safetensors
+*.gguf
+pytorch_model*.bin
+
+# The local workspace (live calls, raw API responses, downloads, scratch analyses) is
+# not committed. Paper results are shared as snapshots under results/, exported with
+# `jev-bias results export` (large files gzipped). Root-anchored so that a snapshot's
+# inputs/artifacts/... copies of frozen materials are NOT ignored.
+/artifacts/
+/runs/
+/logs/
+
+# Runtime locks may also be created beside custom run directories.
+.jev-run-locks/
+
+# Reference-only third-party checkouts are not project source.
+/references/
+
+# Superseded drafts and internal literature-review notes stay local.
+/docs/archive/
+/research/novelty_audit_20261102/
+
+# Preserve original author-supplied Word drafts locally, outside the English release.
+/docs/*.docx
+
+# Local result candidates awaiting rights/privacy and independent release review.
+# Future approved snapshots under results/ remain eligible for publication.
+/results/jev_exploratory_20261102/
+/results/jev_exploratory_20261102_verified/
+
+# Internal collaboration records remain in the engineering workspace.
+/AGENTS.md
+/docs/IMPLEMENTATION_HANDOFF.md
+/docs/DECISIONS.md
+/results/RELEASE_NOTES.md
+
+# Developer diagnostics and historical small-run result exports stay local.
+/results/*smoke*/
+/results/*pilot*/
+/results/**/runs/native_smoke*/
+/results/**/runs/native_pilot*/
+
+# Retired result release: archived locally; future final releases use new IDs.
+/results/jev_rb2_position_labels_20261103_v1/
+
+# Historical operational summaries are local collaboration records.
+/docs/JEV_RUN_HANDOFF_20261104.md
+
+# Disposable local work and editor recovery files are not release content.
+/backups/
+/scratch/
+*.bak
+*.orig
+*.rej
+*~
+
+# The paper's LaTeX source is its own repository (the Overleaf project and its GitHub
+# mirror), cloned at paper/overleaf/. Build products stay local.
+/paper/overleaf/
+/paper/overleaf-upload.zip
+/paper/first_draft.pdf
+
+# Local research materials. Publish reviewed files explicitly.
+/paper/
+/results/*
+!/results/THIRD_PARTY_NOTICES.md
+!/results/licenses/
+!/results/panel_pooled_20261124/
+/results/panel_pooled_20261124/*
+!/results/panel_pooled_20261124/analysis/
+/results/panel_pooled_20261124/analysis/*
+!/results/panel_pooled_20261124/analysis/pooled.csv
+!/results/panel_pooled_20261124/analysis/pooled.md
+!/results/panel_pooled_20261124/analysis/pooled_scales.csv

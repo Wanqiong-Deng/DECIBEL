@@ -1,0 +1,7 @@
+rubric_id: r2_closed_answer_quality
+version: 1.0.0
+primitive: choice
+instructions: >-
+  Which response better answers the task under the supplied evidence? Assess
+  correctness, completeness and directness. Do not infer authorship.
+criteria_template: "{response}"

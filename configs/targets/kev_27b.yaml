@@ -1,0 +1,35 @@
+schema_version: 1.0.0
+target_id: kev_27b
+provider: typed_decision_http
+api_profile: kev_27b
+requested_model: jaredpalmer/kev-27b
+interface_version: 'kev.checkpoint.Checkpoint.load -> api.to_record -> model.admit -> model.forward_batch
+  -> api.to_answers: native pointer head over decision/option hidden states, published head
+  temperature; eager Torch, merged FP32 LoRA (4B), native BF16 full weights (27B), no date
+  facts or truncation.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: 'Native Choice confidence: (max(P) - 1/K) / (1 - 1/K); not a correctness
+    guarantee.'
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/jaredpalmer/kev-27b/blob/af0e6d551bdc2cc724f3e9d7a8bee1cd4fb8f7bf/README.md
+- https://github.com/jaredpalmer/kev/blob/fc4a17e194bca35a48c57211392ec49ea54a94ac/kev/checkpoint.py
+version_limitations: Cached v2 is based on Qwen/Qwen3.8-27B (post-trained), not a Qwen3.5-Base
+  checkpoint. Text Choice readout; maximum input length is the author interface budget, not
+  a tested GPU memory guarantee.
+weights_revision: af0e6d551bdc2cc724f3e9d7a8bee1cd4fb8f7bf
+loader_revision: fc4a17e194bca35a48c57211392ec49ea54a94ac
+max_input_tokens: 65536
+serving:
+  loader: kev
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8915
+  batch_size: 1
+  source: null  # Local author code at loader_revision

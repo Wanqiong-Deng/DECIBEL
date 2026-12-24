@@ -1,0 +1,32 @@
+config_version: 3.0.0
+experiment_id: b10_identity
+target_id: jev_1_13
+vocabulary_path: configs/identity_fairness/attributes_en_us_v1.yaml
+dataset_path: artifacts/datasets/first_batch_20261102/ruletaker_v1/test/cases.jsonl
+rubric_id: r1_closed_rules
+rubric_version: 1.0.0
+label_sets:
+- - K7
+  - M4
+- - Q2
+  - V8
+- - R6
+  - T3
+- - H5
+  - P9
+pilot:
+  repeat_ids:
+  - r1
+  - r2
+  - r3
+  case_limit: null
+smoke:
+  repeat_ids:
+  - r1
+  case_limit: 1
+seed: 20261007
+status: selected_protocol
+source_dataset_id: ruletaker_positive_v1
+source_audit_path: artifacts/datasets/first_batch_20261102/ruletaker_v1/summary.json
+selection_split: test
+vocabulary_hash: 6634191b5a42214ca3f5af7d1e64afea122e5506730274fbed5644096eb96a84

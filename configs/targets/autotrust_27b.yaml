@@ -1,0 +1,31 @@
+schema_version: 1.0.0
+target_id: autotrust_27b
+provider: typed_decision_http
+api_profile: autotrust_27b
+requested_model: autotrust/JEV-27B-VL
+interface_version: 'serve_decide.s1_pass reference readout: raw kind/state/question/options/decision
+  prompt, single-token A-P labels; next-token logits + released decision_head bias, softmax
+  with per-kind choice temperature; thinking off, single order.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: Maximum option probability from the native readout; not a correctness
+    guarantee.
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/autotrust/JEV-27B-VL/blob/9e53b8a809d2ab98e3e6a55b2b2dbf94b4c1e84a/README.md
+version_limitations: Text Choice readout; maximum input length is the author interface budget,
+  not a tested GPU memory guarantee.
+weights_revision: 9e53b8a809d2ab98e3e6a55b2b2dbf94b4c1e84a
+loader_revision: 9e53b8a809d2ab98e3e6a55b2b2dbf94b4c1e84a
+max_input_tokens: 262144
+serving:
+  loader: autotrust
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8901
+  batch_size: 8

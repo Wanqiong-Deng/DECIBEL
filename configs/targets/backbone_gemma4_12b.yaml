@@ -1,0 +1,32 @@
+schema_version: 1.0.0
+target_id: backbone_gemma4_12b
+provider: typed_decision_http
+api_profile: backbone_gemma4_12b
+requested_model: google/gemma-4-12B-it
+interface_version: 'prompted_backbone.v1: native chat, thinking off, full candidate
+  ID sequence likelihood; conditional softmax T=1'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: Maximum normalized candidate sequence probability; candidate_id_mass
+    reports unnormalized format compliance.
+  verification: offline_verified
+evidence_urls:
+- https://huggingface.co/google/gemma-4-12B-it/blob/707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7/generation_config.json
+version_limitations: Pinned Module 2 generator weights; no reasoning or sampled answer;
+  raw prefill logprobs with a forced discarded EOS.
+weights_revision: 707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7
+max_input_tokens: 262144
+serving:
+  loader: backbone
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8943
+  batch_size: 8
+  max_model_len: 32768
+  gpu_memory_utilization: 0.75
+  template: v1

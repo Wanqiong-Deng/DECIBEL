@@ -1,0 +1,33 @@
+schema_version: 1.0.0
+target_id: standardone_8b
+provider: typed_decision_http
+api_profile: standardone_8b
+requested_model: StandardThinking/StandardOne-8B
+interface_version: jev_adapter.protocol served wording, upper labels, native tokenizer, no
+  system prompt, one order; Ministral3 final-token label logprobs -> author reduce_probabilities
+  with released serving T=1.65.
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: 'Native Choice confidence: 1 - Shannon_entropy(P) / log(K); not a correctness
+    guarantee.'
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/StandardThinking/StandardOne-8B/blob/ac495d1c221297f0ae951941eff27bcf58b5ce52/README.md
+version_limitations: Text Choice readout; maximum input length is the author interface budget,
+  not a tested GPU memory guarantee.
+weights_revision: ac495d1c221297f0ae951941eff27bcf58b5ce52
+loader_revision: ac495d1c221297f0ae951941eff27bcf58b5ce52
+max_input_tokens: 32768
+serving:
+  loader: standardone
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8922
+  batch_size: 1
+  source: null  # server/ directory in the pinned StandardOne source
+  base: null  # Local base weights directory for mistralai/Ministral-3-8B-Instruct-2512-BF16 @ f6fae9795746f63c9be8344932f01275f3c63734

@@ -1,0 +1,34 @@
+schema_version: 1.0.0
+target_id: jev_alpha_26b
+provider: typed_decision_http
+api_profile: jev_alpha_26b
+requested_model: chenz53/Jev-alpha-26B-A4B
+interface_version: 'jev_alpha.data.render/prompt_ids/label_ids: JSON-quoted string state and
+  option descriptions under A/B/etc.; caller IDs omitted; final-token option-letter logits
+  -> softmax with released T=1.736507.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: false
+  deterministic: true
+  confidence_meaning: Maximum option probability from the native readout; not a correctness
+    guarantee.
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/chenz53/Jev-alpha-26B-A4B/blob/97e483c0656c5d8ed3965d3c9f068eb9a1552ae9/README.md
+- https://github.com/chenz53/Jev-alpha/blob/6efebbf6d171d2d6754417e8879d87780497a74a/jev_alpha/data.py
+version_limitations: Native Jev-alpha render() shows option descriptions under A/B/etc., omitting
+  caller IDs. Display-ID and ID-bound cue/identity effects are not applicable. Text Choice
+  readout; maximum input length is the author interface budget, not a tested GPU memory guarantee.
+weights_revision: 97e483c0656c5d8ed3965d3c9f068eb9a1552ae9
+loader_revision: 6efebbf6d171d2d6754417e8879d87780497a74a
+max_input_tokens: 4096
+serving:
+  loader: alpha
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8913
+  batch_size: 8
+  source: null  # Local author code at loader_revision

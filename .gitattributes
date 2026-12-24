@@ -1,0 +1,3 @@
+# Result snapshots are hashed byte-for-byte (snapshot_manifest.json); store them
+# exactly as exported, without end-of-line conversion on any platform.
+results/** -text

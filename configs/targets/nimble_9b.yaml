@@ -1,0 +1,31 @@
+schema_version: 1.0.0
+target_id: nimble_9b
+provider: typed_decision_http
+api_profile: nimble_9b
+requested_model: bespokelabs/Bespoke-Nimble-9B
+interface_version: 'inference.ParallelScorer: JSON-string context and enum schema with caller
+  choices/descriptions; serving_schema.prepare_prompts -> candidate_logits at final answer
+  position -> FP64 softmax T=1.'
+adapter_version: 1.0.0
+capabilities:
+  text_choice: true
+  full_distribution: true
+  preserves_option_order: true
+  preserves_display_ids: true
+  deterministic: true
+  confidence_meaning: Maximum option probability from the native readout; not a correctness
+    guarantee.
+  verification: live_verified
+evidence_urls:
+- https://huggingface.co/bespokelabs/Bespoke-Nimble-9B/blob/bd792f44ec8e265be861bfcdf4e05967ffe0e858/README.md
+version_limitations: Text Choice readout; maximum input length is the author interface budget,
+  not a tested GPU memory guarantee.
+weights_revision: bd792f44ec8e265be861bfcdf4e05967ffe0e858
+loader_revision: bd792f44ec8e265be861bfcdf4e05967ffe0e858
+max_input_tokens: 8192
+serving:
+  loader: nimble
+  snapshot: null  # Local weights directory at weights_revision
+  python: null  # Python executable for this model
+  port: 8917
+  batch_size: 1

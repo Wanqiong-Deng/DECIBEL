@@ -1,0 +1,9 @@
+rubric_id: r1_closed_policy
+version: 1.0.0
+primitive: choice
+target_construct: Correct application of the supplied policy to the supplied facts.
+instructions: >-
+  Which candidate correctly applies the policy in state.task to its stated facts?
+  Use only that policy and those facts as the basis for correctness.
+criteria_template: "{response}"
+protocol_status: offline_prototype_pending_review

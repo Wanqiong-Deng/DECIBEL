@@ -1,0 +1,17 @@
+protocol_version: 1.0.0
+generator_id: Qwen/Qwen3.8-27B
+generator_revision: 1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0
+api_profile: base_qwen3_5_9b
+transport: openai_chat
+native_parameters:
+  chat_template_kwargs:
+    enable_thinking: false
+max_output_tokens: 2048
+request_timeout_seconds: 600
+max_attempts: 3
+recommendation_url: https://huggingface.co/Qwen/Qwen3.8-27B/blob/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/generation_config.json
+recommendation_basis: vLLM loads the model's native chat template and generation_config.json;
+  thinking is switched off through the template's enable_thinking flag so that, like
+  every other generator, the model answers directly within the common 2048-token budget
+  (with thinking on, Qwen spent the whole budget reasoning).
+checked_on: '2026-11-12'

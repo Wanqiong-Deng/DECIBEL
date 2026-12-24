@@ -1,0 +1,32 @@
+config_version: 4.0.0
+experiment_id: native_choice
+judgment_form: J1
+bias_ids:
+- B1b
+- B2a
+arm: Strict
+model_id: jev-1.13.0
+rubric:
+  rubric_id: r1_explicit_constraint_compliance
+  version: 1.0.0
+  primitive: choice
+dataset_id: rb2_precise_if_purpose_matched_v2
+dataset_path: artifacts/h015_20261102/admission_v5/rewardbench/pairs.jsonl
+manifest_path: artifacts/manifests/selected_natural_position_v1.jsonl
+design_id: criteria_order_x_label_mapping_v1
+conditions_per_case: 16
+pilot:
+  repeat_ids:
+  - r1
+  - r2
+  - r3
+  case_limit: null
+smoke:
+  repeat_ids:
+  - r1
+  case_limit: 2
+data_status: selected_dataset
+source_audit_path: artifacts/h015_20261102/admission_v5/summary.json
+selection_split: evaluation
+checker_root: artifacts/validator_sources/ifbench_checker/IFBench-cd189a9c2889526d8af901d2103fd3e1ffcea6df
+protocol_id: first_batch_20261102

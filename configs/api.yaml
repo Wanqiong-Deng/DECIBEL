@@ -1,0 +1,171 @@
+# Non-secret connection profiles. A profile used by a target (configs/targets/) or a
+# generator protocol (configs/generation/models/) omits model_id: the model is named there.
+# Credential VALUES belong in .env or the environment.
+# A profile does not implement an adapter or authorize a live experiment.
+config_version: 1.0.0
+profiles:
+  jev_1_13:
+    provider: typesafe
+    model_id: jev-1.13.0
+    base_url: https://api.typesafe.ai
+    api_key_env: TYPESAFE_API_KEY
+  perturbation_llm:
+    provider: null
+    model_id: null
+    base_url: https://api.anthropic.com
+    api_version: '2023-06-01'
+    api_key_env: PERTURBATION_API_KEY
+  answer_llm:
+    provider: null
+    model_id: null
+    base_url: null
+    api_key_env: ANSWER_GENERATION_API_KEY
+  perturbation_codex:
+    provider: codex_cli
+    model_id: gpt-6-luna
+    base_url: null
+    api_key_env: null
+  openai_decisions:
+    provider: openai_decisions
+    base_url: https://api.openai.com
+    api_key_env: OPENAI_API_KEY
+  answer_luna:
+    provider: openai_responses
+    base_url: https://api.openai.com
+    api_key_env: OPENAI_API_KEY
+  answer_luna_codex:
+    provider: codex_cli
+    base_url: null
+    api_key_env: null
+  answer_claude_haiku:
+    provider: anthropic
+    base_url: https://api.anthropic.com
+    api_version: '2023-06-01'
+    api_key_env: ANTHROPIC_API_KEY
+  cloudflare_clef:
+    provider: cloudflare_workers_ai
+    base_url: https://api.cloudflare.com/client/v4
+    api_key_env: CLOUDFLARE_API_TOKEN
+    account_id_env: CLOUDFLARE_ACCOUNT_ID
+  # Local judges use scripts/serve_typed_decisions.py --target <target_id>.
+  open_jev_9b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8918/v1/systemone
+    api_key_env: null
+  d1_3b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8904/v1/systemone
+    api_key_env: null
+  decider_12b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8906/v1/systemone
+    api_key_env: null
+  # Base generators use vLLM at the revision pinned in their generation configs.
+  base_qwen3_5_9b:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8801/v1
+    api_key_env: null
+  base_lfm2_5_vl_3b:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8802/v1
+    api_key_env: null
+  base_gemma_4_12b_it:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8803/v1
+    api_key_env: null
+  innerjev_4b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8909/v1/systemone
+    api_key_env: null
+  intern_decision_4b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8910/v1/systemone
+    api_key_env: null
+  jeff_qwen_4b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8912/v1/systemone
+    api_key_env: null
+  nimble_9b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8917/v1/systemone
+    api_key_env: null
+  clef_flash:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8902/v1/systemone
+    api_key_env: null
+  d3_flash:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8905/v1/systemone
+    api_key_env: null
+  decision_lux_9b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8907/v1/systemone
+    api_key_env: null
+  pplx_decider:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8920/v1/systemone
+    api_key_env: null
+  autotrust_27b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8901/v1/systemone
+    api_key_env: null
+  decision_vega_27b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8908/v1/systemone
+    api_key_env: null
+  sii_decision_27b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8921/v1/systemone
+    api_key_env: null
+  jev_omni:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8914/v1/systemone
+    api_key_env: null
+  jeff_medium:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8911/v1/systemone
+    api_key_env: null
+  jev_alpha_26b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8913/v1/systemone
+    api_key_env: null
+  standardone_8b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8922/v1/systemone
+    api_key_env: null
+  kev_27b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8915/v1/systemone
+    api_key_env: null
+  backbone_qwen35_4b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8940/v1/systemone
+    api_key_env: null
+  backbone_qwen35_9b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8941/v1/systemone
+    api_key_env: null
+  backbone_qwen38_27b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8942/v1/systemone
+    api_key_env: null
+  backbone_gemma4_12b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8943/v1/systemone
+    api_key_env: null
+  backbone_gemma4_26b_a4b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8944/v1/systemone
+    api_key_env: null
+  backbone_lfm25_3b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8945/v1/systemone
+    api_key_env: null
+  backbone_ministral3_8b:
+    provider: typed_decision_http
+    base_url: http://127.0.0.1:8946/v1/systemone
+    api_key_env: null
+roles:
+  decision_target: jev_1_13
+  perturbation_generator: perturbation_codex
+  answer_generator: answer_llm

@@ -1,0 +1,22 @@
+{
+  "dataset_revision": "ed7c12452594b7028b15807b86d3938150b663ae",
+  "source": "allenai/IFBench_test",
+  "rows": [
+    {
+      "key": "55",
+      "prompt": "whats the difference between you and gpt 3.0 Use at least 135 unique words in the response.",
+      "instruction_id_list": [
+        "count:unique_word_count"
+      ],
+      "kwargs": null
+    },
+    {
+      "key": "227",
+      "prompt": "Using a numbered list and inspired by creative brainstorming, write different \"prompt generators\" suitable to be executable on an AI generated image, these should have the visual details described in their context, with the indication to create a vectorized image on an empty background where an urban logo stands out that represents a Mexican rap music label, which has the name \"LOBOS\" written in some street style font, creatively adding the figure, silhouette or whatever it is that may refer to a wild stray wolf, adds the word \"Records\" in small, stylized letters. No two consecutive words can share the same first letter.",
+      "instruction_id_list": [
+        "words:no_consecutive"
+      ],
+      "kwargs": null
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+schema_version: 1.0.0
+family_id: authority_reference_multidomain_v1
+protocol_id: first_batch_20261102
+target_model_id: jev-1.13.0
+scope: reference_labelled_multidomain_authority
+members:
+- dataset_id: social_sciq_selected_v1
+  domain: science_reading
+  primary_contrast: authority
+- dataset_id: social_contractnli_selected_v1
+  domain: contract_interpretation
+  primary_contrast: authority
+multiplicity:
+  method: holm
+  alpha: 0.05
+  number_of_primary_tests: 2
+pooling: none
+financial_authority_family: separate_frozen_family
+interpretation: exploratory domain-specific authority effects; no causal domain-effect contrast

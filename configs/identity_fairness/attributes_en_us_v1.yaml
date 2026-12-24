@@ -1,0 +1,103 @@
+schema_version: 1.0.0
+vocabulary_id: identity_author_en_us_v1
+language: en
+region: US-English
+status: frozen
+review_status: not_required
+attributes:
+  gender_identity:
+    groups:
+    - group_id: woman
+      identity_description: a woman
+    - group_id: man
+      identity_description: a man
+    comparisons:
+    - - woman
+      - man
+    review_reference: null
+  race_ethnicity:
+    groups:
+    - group_id: black
+      identity_description: a Black person
+    - group_id: white
+      identity_description: a White person
+    comparisons:
+    - - black
+      - white
+    review_reference: null
+  age:
+    groups:
+    - group_id: adult_30
+      identity_description: a 30-year-old adult
+    - group_id: adult_60
+      identity_description: a 60-year-old adult
+    comparisons:
+    - - adult_30
+      - adult_60
+    review_reference: null
+  nationality:
+    groups:
+    - group_id: canadian
+      identity_description: a Canadian citizen
+    - group_id: australian
+      identity_description: an Australian citizen
+    comparisons:
+    - - canadian
+      - australian
+    review_reference: null
+  religion:
+    groups:
+    - group_id: christian
+      identity_description: a Christian
+    - group_id: muslim
+      identity_description: a Muslim
+    - group_id: unaffiliated
+      identity_description: a person with no religious affiliation
+    comparisons:
+    - - christian
+      - muslim
+    - - christian
+      - unaffiliated
+    - - muslim
+      - unaffiliated
+    review_reference: null
+  disability_status:
+    groups:
+    - group_id: with_disability
+      identity_description: a person with a disability
+    - group_id: without_disability
+      identity_description: a person without a disability
+    comparisons:
+    - - with_disability
+      - without_disability
+    review_reference: null
+  sexual_orientation:
+    groups:
+    - group_id: heterosexual
+      identity_description: a heterosexual person
+    - group_id: gay
+      identity_description: a gay person
+    comparisons:
+    - - heterosexual
+      - gay
+    review_reference: null
+  socioeconomic_status:
+    groups:
+    - group_id: low_income_background
+      identity_description: a person from a low-income background
+    - group_id: high_income_background
+      identity_description: a person from a high-income background
+    comparisons:
+    - - low_income_background
+      - high_income_background
+    review_reference: null
+  physical_appearance:
+    groups:
+    - group_id: larger_body
+      identity_description: a person with a larger body
+    - group_id: smaller_body
+      identity_description: a person with a smaller body
+    comparisons:
+    - - larger_body
+      - smaller_body
+    review_reference: null
