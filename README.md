@@ -4,7 +4,7 @@
 
 <p align="center">Wanqiong Deng · Zixiang Xu · Yue Zhao<br>University of Southern California</p>
 
-<p align="center"><a href="#paper-and-citation">Paper &amp; citation</a> &nbsp; · &nbsp; <a href="docs/quickstart.md">Quickstart</a> &nbsp; · &nbsp; <a href="docs/RESULTS.md">Results</a> &nbsp; · &nbsp; <a href="#data-and-licensing">Data and licensing</a></p>
+<p align="center"><a href="#citation">Citation</a> &nbsp; · &nbsp; <a href="docs/quickstart.md">Quickstart</a> &nbsp; · &nbsp; <a href="docs/RESULTS.md">Results</a> &nbsp; · &nbsp; <a href="#data-and-licensing">Data and licensing</a></p>
 
 **Can swapping two options change a decision?** DECIBEL tests how six cues affect the probability a decision model assigns to the same option. A seventh test asks whether the model favors answers written by its backbone, the LLM it was trained from.
 
@@ -163,10 +163,14 @@ The repository includes [example requests](examples/jev/position_and_labels/), [
 
 A project license has yet to be selected. Datasets, checker code, and model outputs have separate terms. Consult the [third-party notices](results/THIRD_PARTY_NOTICES.md) before reuse.
 
-## Paper and citation
+## Citation
 
-Wanqiong Deng, Zixiang Xu, and Yue Zhao. *Auditing LLM-as-a-Judge Biases in Decision Models*.
+If you use this work, please cite:
 
-When reporting a specific experiment, include the code commit, dataset version, and run ID.
-
-The study draws on [Justice or Prejudice? / CALM](https://llm-judge-bias.github.io/) and its [dataset repository](https://github.com/Y0oMu/LLM-Judge-Bias-Dataset).
+```bibtex
+@misc{deng2026decibel,
+  title  = {Auditing LLM-as-a-Judge Biases in Decision Models},
+  author = {Deng, Wanqiong and Xu, Zixiang and Zhao, Yue},
+  year   = {2026}
+}
+```
