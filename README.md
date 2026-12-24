@@ -160,7 +160,7 @@ The archive contains 8,036,805 judgments across 743 runs, along with request rec
 
 The repository includes [example requests](examples/jev/position_and_labels/), [analysis code](src/decision_bias/analysis/), and [pooled results](results/panel_pooled_20261124/analysis/).
 
-A project license has yet to be selected. Datasets, checker code, and model outputs have separate terms. Consult the [third-party notices](results/THIRD_PARTY_NOTICES.md) before reuse.
+DECIBEL’s original code is licensed under the [Apache License 2.0](LICENSE). Experiment records, datasets, model outputs, and third-party code are subject to separate terms. See the [third-party notices](results/THIRD_PARTY_NOTICES.md) before reuse.
 
 ## Citation
 

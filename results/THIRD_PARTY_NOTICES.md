@@ -65,5 +65,6 @@ Consult the applicable TypeSafe agreement for those observations, including any
 restrictions on use and redistribution. See the [Master Customer Agreement](https://typesafe.ai/legal/mca)
 and the terms in force for the account at collection time.
 
-A project-wide open-source license remains unselected. The project grants no
-additional rights to upstream data, model outputs or checker code.
+DECIBEL’s original code is licensed under the [Apache License 2.0](../LICENSE).
+This license grants no additional rights to experiment records, upstream data,
+model outputs, or third-party code, including the IFBench checker.
