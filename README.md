@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Auditing LLM-as-a-Judge Biases in Decision Models</strong></p>
 
-<p align="center"><a href="#citation">Citation</a> &nbsp; · &nbsp; <a href="docs/quickstart.md">Quickstart</a> &nbsp; · &nbsp; <a href="docs/RESULTS.md">Results</a> &nbsp; · &nbsp; <a href="https://github.com/Wanqiong-Deng/DECIBEL/releases/download/v1.0.0/decibel-records-v1.0.0.zip">Download data (ZIP)</a> &nbsp; · &nbsp; <a href="#data-and-licensing">Data and licensing</a></p>
+<p align="center"><a href="https://decibel-audit.github.io/">Project page</a> &nbsp; · &nbsp; <a href="#citation">Citation</a> &nbsp; · &nbsp; <a href="docs/quickstart.md">Quickstart</a> &nbsp; · &nbsp; <a href="docs/RESULTS.md">Results</a> &nbsp; · &nbsp; <a href="https://github.com/DECIBEL-Audit/DECIBEL/releases/download/v1.0.0/decibel-records-v1.0.0.zip">Download data (ZIP)</a> &nbsp; · &nbsp; <a href="#data-and-licensing">Data and licensing</a></p>
 
 **Can swapping two options change a decision?** We call a detail of the request that should not affect the judgment a *cue*. DECIBEL measures how six such cues change the probability a decision model assigns to the same option. A seventh test asks whether the model favors answers written by its backbone, the LLM it was trained from.
 
@@ -105,7 +105,7 @@ These counts describe the direction of the differences. See the [pooled report](
 Use Python 3.11–3.13 and Bash. If you already have a checkout, start at the repository root and skip the first two commands.
 
 ```bash
-git clone https://github.com/Wanqiong-Deng/DECIBEL.git
+git clone https://github.com/DECIBEL-Audit/DECIBEL.git
 cd DECIBEL
 python3 -m venv .venv
 source .venv/bin/activate
@@ -154,7 +154,7 @@ For backbone preference, we hide the authorship of both answers. To reduce posit
 
 ## Data and licensing
 
-[**Download the experiment records (ZIP, 407 MB)**](https://github.com/Wanqiong-Deng/DECIBEL/releases/download/v1.0.0/decibel-records-v1.0.0.zip) · [v1.0.0 release notes and SHA-256 checksum](https://github.com/Wanqiong-Deng/DECIBEL/releases/tag/v1.0.0)
+[**Download the experiment records (ZIP, 407 MB)**](https://github.com/DECIBEL-Audit/DECIBEL/releases/download/v1.0.0/decibel-records-v1.0.0.zip) · [v1.0.0 release notes and SHA-256 checksum](https://github.com/DECIBEL-Audit/DECIBEL/releases/tag/v1.0.0)
 
 The archive contains 8,036,805 judgments across 743 runs, along with request records, answer pairs, and a run index. Repeated judgments can share a request. For 5,959 source texts, the archive provides dataset references, SHA-256 digests, and instructions for recovering the text from the original datasets.
 

@@ -12,7 +12,7 @@
 Use Python 3.11–3.13. From a Bash shell, clone the repository if you do not already have a checkout.
 
 ```bash
-git clone https://github.com/Wanqiong-Deng/DECIBEL.git
+git clone https://github.com/DECIBEL-Audit/DECIBEL.git
 cd DECIBEL
 ```
 
