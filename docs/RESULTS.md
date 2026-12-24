@@ -31,22 +31,24 @@ families. "Model counts" (≥ 1 pp, interval excludes 0) are descriptive.
 
 ## Main findings
 
-- **Position depends on the kind of answer.** The mean absolute position effect
+- <a name="answer-order"></a>**Position depends on the kind of answer.** The mean absolute position effect
   is 14.40 pp on open-ended answers [13.64, 15.19] and 1.62 pp on short verdicts
   [1.57, 1.67]. On both open-ended datasets, 16 of 17 judges favor the first answer.
-- **Authority can change accuracy.** The signed shift toward the endorsed option
+- <a name="authority-statements"></a>**Authority can change accuracy.** The signed shift toward the endorsed option
   averages 6.08 pp across three datasets. On FinQA, accuracy falls from 78.6%
   without a statement to 53.3% when the source backs the wrong option. On
   ContractNLI the corresponding figures are 93.1% and 83.9%.
 - **Other cues vary in size.** On RuleTaker, the mean shifts for semantic names
   and majority statements are 5.99 and 1.46 pp. Mean absolute effects are
   0.46 pp for neutral identifiers and 0.16 pp for author identity.
-- **The largest retained shares are for open-ended order and authority.**
+- <a name="decision-models-vs-backbones"></a>**The largest retained shares are for open-ended order and authority.**
   Decision models retain 72.7% and 51.4% of the corresponding matched backbone
-  effects. The authority share uses FinQA and ContractNLI, where the backbone
+  effects. For the [other cues](#46-decision-models-versus-backbones), the share
+  ranges from 14% for neutral identifiers to 30% for short-verdict order.
+  The authority share uses FinQA and ContractNLI, where the backbone
   interval lies above zero. The three-domain difference includes SciQ. See
   [pooled estimates](../results/panel_pooled_20261124/analysis/pooled.md).
-- **Backbone preference varies by lineage.** On IFBench pairs where both
+- <a name="backbone-preference"></a>**Backbone preference varies by lineage.** On IFBench pairs where both
   answers pass, the mean excess for the judge's backbone is +0.141 log odds
   [0.084, 0.198] (permutation p = 0.004). All six judges built on Gemma, LFM
   or Ministral have intervals above zero, while the 13 Qwen estimates range

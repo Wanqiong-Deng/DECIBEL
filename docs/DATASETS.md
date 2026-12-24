@@ -38,7 +38,7 @@ without a gold winner. Generation provenance is required for preference.
 
 ## Storage and reproducibility
 
-The table describes files used by the analysis code in a complete run. This checkout contains [examples and pooled results](../README.md#data-and-licensing). The full study records are being prepared for separate release.
+The table describes files used by the analysis code in a complete run. This checkout contains [examples and pooled results](../README.md#data-and-licensing). The experiment records are available in the [v1.0.0 release](https://github.com/DECIBEL-Audit/DECIBEL/releases/tag/v1.0.0).
 
 | Material | Location |
 | --- | --- |

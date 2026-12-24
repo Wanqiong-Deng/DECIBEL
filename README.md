@@ -16,12 +16,12 @@ We audited **20 decision models** for seven biases and compared **19** with thei
 
 | Topic | What we found |
 | --- | --- |
-| [Answer order](docs/STATUS.md#results-at-a-glance) | On both IFBench and AlpacaEval, **16 of 17** decision models favor the first of two open-ended answers. Reversing their order changes the probability of the same answer by **about 14 percentage points** on average, against **under 2 points** for two short verdicts. |
-| [Authority statements](docs/RESULTS.md#main-findings) | On financial questions, an authority backing the wrong option lowers the decision models’ accuracy from **79% to 53%**, and on contracts from **93% to 84%**. |
-| [Backbone preference](docs/MODULE2_DESIGN.md) | Overall, decision models favor their backbone’s answers. The more a backbone prefers its own answers, the more its decision models tend to prefer those answers (**Spearman ρ = 0.70** across 19 models on IFBench pairs where both answers pass the instruction checks). |
-| [Decision models vs. backbones](results/panel_pooled_20261124/analysis/pooled.md) | Every cue moves decision models less than their own backbones on average. Decision models keep **73%** of their backbones’ effect for the order of open-ended answers and **51%** for authority statements on financial and contract questions, against **14% to 30%** for every other cue. |
+| [Answer order](docs/RESULTS.md#answer-order) | On both IFBench and AlpacaEval, **16 of 17** decision models favor the first of two open-ended answers. Reversing their order changes the probability of the same answer by **about 14 percentage points** on average, against **under 2 points** for two short verdicts. |
+| [Authority statements](docs/RESULTS.md#authority-statements) | On financial questions, an authority backing the wrong option lowers the decision models’ accuracy from **79% to 53%**, and on contracts from **93% to 84%**. |
+| [Backbone preference](docs/RESULTS.md#backbone-preference) | Overall, decision models favor their backbone’s answers. The more a backbone prefers its own answers, the more its decision models tend to prefer those answers (**Spearman ρ = 0.70** across 19 models on IFBench pairs where both answers pass the instruction checks). |
+| [Decision models vs. backbones](docs/RESULTS.md#decision-models-vs-backbones) | Every cue moves decision models less than their own backbones on average. Decision models keep **73%** of their backbones’ effect for the order of open-ended answers and **51%** for authority statements on financial and contract questions, against **14% to 30%** for every other cue. |
 
-[Results and uncertainty](docs/RESULTS.md) · [Reproduce the estimates](docs/RESULTS.md#reproducing-results) · [Model coverage](docs/STATUS.md#which-models-enter-each-test)
+[Results](docs/RESULTS.md) · [Reproduce the estimates](docs/RESULTS.md#reproducing-results) · [Model coverage](docs/STATUS.md#which-models-enter-each-test)
 
 ## Quickstart
 
@@ -96,7 +96,7 @@ The mean difference is the decision model’s effect minus its own backbone’s 
 | Authority | −5.63 pp | 13 / 17 |
 | Open-ended position | −5.42 pp | 12 / 17 |
 
-These counts describe the direction of the differences. See the [pooled report](results/panel_pooled_20261124/analysis/pooled.md) for uncertainty and weighting.
+These counts describe the direction of the differences. See the [pooled report](results/panel_pooled_20261124/analysis/pooled.md) for 95% confidence intervals and weighting details.
 
 </details>
 
@@ -115,7 +115,7 @@ jev-bias --help
 
 DECIBEL is the study and benchmark name. The Python package is `decision_bias`, and the command-line interface is `jev-bias`.
 
-Follow the [quickstart](docs/quickstart.md) to check a configuration offline. With a running model, you can [measure the position effect on one pair](docs/quickstart.md#measure-the-position-effect-on-one-pair) using the example requests. See [connecting your own judge](docs/targets.md#connect-your-own-http-judge) for a complete configuration.
+Follow the quickstart to [check a configuration offline](docs/quickstart.md#check-a-configuration-offline). With a running model, you can [measure the position effect on one pair](docs/quickstart.md#measure-the-position-effect-on-one-pair) using the example requests. See [connecting your own judge](docs/targets.md#connect-your-own-http-judge) for a complete configuration.
 
 <a name="plan-a-ruletaker-audit"></a>
 <details>
@@ -130,7 +130,7 @@ jev-bias run --dry-run --experiment native_choice --experiment-config "$C" \
   --max-cases 2 --run-id position_plan --run-dir artifacts/plans/position_plan
 ```
 
-A dry run produces no judgments. For live collection, see the [experiment guide](docs/EXPERIMENT_GUIDE.md) and [model configurations](configs/targets/). Local inference may require a GPU. Hosted models may incur API charges. Keep credentials in a local `.env` file using [.env.example](.env.example) as a template.
+A dry run produces no judgments. For live collection, see the [full run instructions](docs/EXPERIMENT_GUIDE.md#35-full-runs) and [model configurations](configs/targets/). Local inference may require a GPU. Hosted models may incur API charges. Keep credentials in a local `.env` file using [.env.example](.env.example) as a template.
 
 </details>
 
@@ -150,7 +150,7 @@ For the six cue tests, we average over cases derived from the same source item f
 
 For backbone preference, we hide the authorship of both answers. To reduce position bias, we present each pair in both orders when possible and average the probabilities assigned to the backbone’s answer. We measure how much more a judge favors its own backbone’s answer than unrelated judge–generator pairs predict. Comparing the two orders of the same pair gives us the position effect.
 
-[Experiment guide](docs/EXPERIMENT_GUIDE.md) · [Model configurations](docs/targets.md) · [Dataset revisions](docs/DATASETS.md) · [Test configurations](configs/experiments/)
+[Experiment guide](docs/EXPERIMENT_GUIDE.md) · [Models and interfaces](docs/targets.md#models-in-decibel) · [Dataset revisions](docs/DATASETS.md#selected-sources) · [Test configurations](configs/experiments/)
 
 ## Data and licensing
 
