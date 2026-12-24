@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Auditing LLM-as-a-Judge Biases in Decision Models</strong></p>
 
-<p align="center"><a href="https://decibel-audit.github.io/">Project page</a> &nbsp; · &nbsp; <a href="#citation">Citation</a> &nbsp; · &nbsp; <a href="docs/quickstart.md">Quickstart</a> &nbsp; · &nbsp; <a href="docs/RESULTS.md">Results</a> &nbsp; · &nbsp; <a href="https://github.com/DECIBEL-Audit/DECIBEL/releases/download/v1.0.0/decibel-records-v1.0.0.zip">Download data (ZIP)</a> &nbsp; · &nbsp; <a href="#data-and-licensing">Data and licensing</a></p>
+<p align="center"><a href="https://decibel-audit.github.io/">Project page</a> &nbsp; · &nbsp; <a href="#citation">Citation</a> &nbsp; · &nbsp; <a href="#quickstart">Quickstart</a> &nbsp; · &nbsp; <a href="docs/RESULTS.md">Results</a> &nbsp; · &nbsp; <a href="https://github.com/DECIBEL-Audit/DECIBEL/releases/download/v1.0.0/decibel-records-v1.0.0.zip">Download data (ZIP)</a> &nbsp; · &nbsp; <a href="#data-and-licensing">Data and licensing</a></p>
 
 **Can swapping two options change a decision?** We call a detail of the request that should not affect the judgment a *cue*. DECIBEL measures how six such cues change the probability a decision model assigns to the same option. A seventh test asks whether the model favors answers written by its backbone, the LLM it was trained from.
 
@@ -21,11 +21,11 @@ We audited **20 decision models** for seven biases and compared **19** with thei
 | [Backbone preference](docs/RESULTS.md#backbone-preference) | Overall, decision models favor their backbone’s answers. The more a backbone prefers its own answers, the more its decision models tend to prefer those answers (**Spearman ρ = 0.70** across 19 models on IFBench pairs where both answers pass the instruction checks). |
 | [Decision models vs. backbones](docs/RESULTS.md#decision-models-vs-backbones) | Every cue moves decision models less than their own backbones on average. Decision models keep **73%** of their backbones’ effect for the order of open-ended answers and **51%** for authority statements on financial and contract questions, against **14% to 30%** for every other cue. |
 
-[Results](docs/RESULTS.md) · [Reproduce the estimates](docs/RESULTS.md#reproducing-results) · [Model coverage](docs/STATUS.md#which-models-enter-each-test)
+<p align="center"><a href="docs/RESULTS.md#reproducing-results">Reproduce the estimates</a> &nbsp; · &nbsp; <a href="docs/STATUS.md#which-models-enter-each-test">Model coverage</a></p>
 
-## Quickstart
+## Offline examples
 
-Use either offline example from the repository root with Python and its standard library. Neither requires an API key, a GPU, or a model download.
+Run these examples from the repository root to inspect saved requests and results using the Python standard library.
 
 <a name="inspect-a-position-test"></a>
 <details>
@@ -100,7 +100,7 @@ These counts describe the direction of the differences. See the [pooled report](
 
 </details>
 
-## Install the evaluation tools
+## Quickstart
 
 Use Python 3.11–3.13 and Bash. If you already have a checkout, start at the repository root and skip the first two commands.
 
@@ -115,7 +115,7 @@ jev-bias --help
 
 DECIBEL is the study and benchmark name. The Python package is `decision_bias`, and the command-line interface is `jev-bias`.
 
-Follow the quickstart to [check a configuration offline](docs/quickstart.md#check-a-configuration-offline). With a running model, you can [measure the position effect on one pair](docs/quickstart.md#measure-the-position-effect-on-one-pair) using the example requests. See [connecting your own judge](docs/targets.md#connect-your-own-http-judge) for a complete configuration.
+After installation, [check a configuration offline](docs/quickstart.md#check-a-configuration-offline). To run a position test, [start a study model](docs/targets.md#serve-a-study-model) or [connect your own judge](docs/targets.md#connect-your-own-http-judge), then [measure the position effect on one pair](docs/quickstart.md#measure-the-position-effect-on-one-pair).
 
 <a name="plan-a-ruletaker-audit"></a>
 <details>
