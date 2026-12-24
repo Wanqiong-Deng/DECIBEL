@@ -7,6 +7,13 @@ judgments and 311,549 second-template judgments fit together.
 
 ## Which models enter each test?
 
+[![Table 5, Appendix B. Each row shows which tests a decision model completed. Blue cells mark completed tests.](../assets/model-coverage.png)](../assets/model-coverage.png)
+
+Fifteen of the 20 decision models completed every test. The exceptions are
+listed below the counts.
+
+### Model counts by test
+
 | Test | Dataset | Decision models | Matched comparisons |
 | --- | --- | ---: | ---: |
 | Position, short verdicts | RuleTaker | 18 | 17 |
@@ -24,14 +31,18 @@ with their own backbone on shared cases. The seventh test estimates preference
 from a matrix of blinded comparisons. The seven backbones also judge the same
 pairs in a separate 7 × 7 matrix to measure self-preference.
 
+### Why coverage varies
+
 - **Jev 1.13** has no disclosed backbone. It contributes to the short-verdict
-  and authority tests. It has no matched comparison or open-ended pairs.
-- **Open-Jev and Clef-Flash** score options separately. Order is immaterial by
-  design. They contribute one order to the preference matrix. The identity test
-  requires caller-controlled order.
-- **d1 and Jev-alpha** replace supplied identifiers. Changing those identifiers
-  or their semantic names cannot reach the judge. Majority, authority and identity
-  protocols referencing supplied identifiers are untested for these two models.
+  and statement tests, but has no matched comparison, open-ended answer pairs
+  or backbone-preference estimate.
+- **Open-Jev-9B** scores options separately. **Clef-Flash** sorts them by
+  identifier. Neither preserves the supplied order, so both skip the position
+  and author identity tests and use one order for backbone preference.
+- **d1-3B and Jev-alpha-26B-A4B** replace supplied identifiers. Changes to
+  neutral identifiers or semantic names never reach the judge. We also omit
+  author identity, majority and authority statements for these models because
+  the statements refer to the original identifiers.
 
 See the [model mapping and interface limits](targets.md#which-comparisons-apply).
 An untested cell never contributes a zero to a mean.

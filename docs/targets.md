@@ -21,7 +21,7 @@ The [training records](../research/models/training_relations.jsonl) describe int
 
 ### Which comparisons apply?
 
-- **Open-Jev-9B and Clef-Flash** score options separately. The study uses one order for backbone preference and excludes them from position and author identity tests.
+- **Open-Jev-9B** scores options separately. **Clef-Flash** sorts them by identifier. The study uses one order for backbone preference and excludes them from position and author identity tests.
 - **d1-3B and Jev-alpha-26B-A4B** replace supplied identifiers. The study excludes them from tests that depend on those identifiers, including semantic names, majority, authority, and author identity.
 - **Jev 1.13** has no documented backbone match. It contributes to the short-verdict tests and authority tests. The hosted adapter uses `jev-1.13.0` through TypeSafe SDK 0.7.2. Access requires a provider account.
 - **Hosted Clef and OpenAI Decisions** are optional adapters outside the paper's panel. The open-weight Clef-Flash appears in the table above.
