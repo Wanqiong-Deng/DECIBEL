@@ -2,8 +2,6 @@
 
 <p align="center"><strong>Auditing LLM-as-a-Judge Biases in Decision Models</strong></p>
 
-<p align="center">Wanqiong Deng · Zixiang Xu · Yue Zhao<br>University of Southern California</p>
-
 <p align="center"><a href="#citation">Citation</a> &nbsp; · &nbsp; <a href="docs/quickstart.md">Quickstart</a> &nbsp; · &nbsp; <a href="docs/RESULTS.md">Results</a> &nbsp; · &nbsp; <a href="#data-and-licensing">Data and licensing</a></p>
 
 **Can swapping two options change a decision?** DECIBEL tests how six cues affect the probability a decision model assigns to the same option. A seventh test asks whether the model favors answers written by its backbone, the LLM it was trained from.
